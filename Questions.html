@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ソフトウェア工学 過去問演習（基本情報・応用情報）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .choice-btn {
+      transition: all 0.16s ease;
+    }
+    .choice-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">ソフトウェア工学 過去問演習</h1>
+          <p id="header-subtitle" class="text-[11px] sm:text-xs text-slate-500 truncate">基本情報（FE）・応用情報（AP）／全問出典明記</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-3 sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0 w-full sm:w-auto" aria-label="メインナビゲーション">
+        <button id="tab-quiz" type="button" data-tab="quiz" class="nav-tab justify-center px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i>
+          <span>演習</span>
+        </button>
+        <button id="tab-catalog" type="button" data-tab="catalog" class="nav-tab justify-center px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="list" class="w-4 h-4"></i>
+          <span>出典一覧</span>
+        </button>
+        <button id="tab-stats" type="button" data-tab="stats" class="nav-tab justify-center px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>成績</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="space-y-4">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5">
+            <label for="filter-exam" class="text-[11px] sm:text-xs font-semibold text-slate-500">試験</label>
+            <select id="filter-exam" class="w-full sm:w-auto text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">すべて</option>
+              <option value="FE">基本情報 (FE)</option>
+              <option value="AP">応用情報 (AP)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5">
+            <label for="filter-category" class="text-[11px] sm:text-xs font-semibold text-slate-500">分野</label>
+            <select id="filter-category" class="w-full sm:w-auto text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">すべての分野</option>
+              <option value="要件定義・モデリング">要件定義・モデリング</option>
+              <option value="ソフトウェア設計">ソフトウェア設計</option>
+              <option value="テスト技法">テスト技法</option>
+              <option value="開発プロセス・手法">開発プロセス・手法</option>
+              <option value="品質管理・レビュー">品質管理・レビュー</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5">
+            <label for="filter-status" class="text-[11px] sm:text-xs font-semibold text-slate-500">状態</label>
+            <select id="filter-status" class="w-full sm:w-auto text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">すべて</option>
+              <option value="UNANSWERED">未解答のみ</option>
+              <option value="WRONG">不正解のみ</option>
+              <option value="BOOKMARKED">要復習マーク</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5">
+            <label for="filter-type" class="text-[11px] sm:text-xs font-semibold text-slate-500">形式</label>
+            <select id="filter-type" class="w-full sm:w-auto text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 sm:py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">すべて</option>
+              <option value="figure">図・グラフ問題</option>
+              <option value="calc">計算問題</option>
+            </select>
+          </div>
+
+          <button id="btn-shuffle" type="button" class="col-span-2 sm:col-span-1 sm:ml-auto justify-center text-sm px-3 py-2 sm:py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-medium flex items-center gap-1.5 transition-colors">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span>シャッフル</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- CATALOG VIEW -->
+    <section id="view-catalog" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="catalog-heading" class="text-base font-bold text-slate-900">収録問題・出典一覧</h2>
+          <p class="text-xs text-slate-500 mt-0.5">各問題の出典（試験区分・実施期・問番号・参照元）を確認し、問題をクリックして演習できます。</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="catalog-search" type="text" placeholder="キーワード・出典で検索..." class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <select id="catalog-exam-filter" class="text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">全試験</option>
+            <option value="FE">基本情報</option>
+            <option value="AP">応用情報</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalog-list" class="grid grid-cols-1 gap-3"></div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section id="view-stats" class="hidden space-y-5">
+      <div id="stats-content"></div>
+    </section>
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">学習履歴をリセットしますか？</h3>
+          <p class="text-xs text-slate-600 mt-1">すべての解答履歴・正答率・要復習ブックマークが消去されます。この操作は取り消せません。</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btn-cancel-reset" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">キャンセル</button>
+        <button id="btn-confirm-reset" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-colors">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const KANA = ['ア', 'イ', 'ウ', 'エ'];
+
+    const QUESTIONS = [
+      // ================= 基本情報技術者試験 (FE: 54問) =================
+      // --- 要件定義・モデリング ---
+      {
+        id: 'FE-01',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年7月修了 問34（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'UML 2.0において，オブジェクト間の相互作用を時系列に表す図はどれか。',
+        choices: ['アクティビティ図', 'コンポーネント図', 'シーケンス図', '状態遷移図'],
+        answerIndex: 2,
+        explanation: 'シーケンス図は、オブジェクト間のメッセージのやり取りを時間の流れに沿って上から下へ表すUMLの図です。アクティビティ図は処理の流れ、コンポーネント図は部品の構成と依存関係、状態遷移図は1つのオブジェクトの状態変化を表します。'
+      },
+      {
+        id: 'FE-02',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年12月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: '企画，要件定義，システム開発，ソフトウェア実装，ハードウェア実装，保守から成る一連のプロセスにおいて，要件定義プロセスで実施すべきものはどれか。',
+        choices: [
+          'システムに関わり合いをもつ利害関係者の種類を識別し，利害関係者のニーズ及び要望並びに課せられる制約条件を識別する。',
+          '事業の目的，目標を達成するために必要なシステム化の方針，及びシステムを実現するための実施計画を立案する。',
+          '目的とするシステムを得るために，システムの機能及び能力を定義し，システム方式設計によってハードウェア，ソフトウェアなどによる実現方式を確立する。',
+          '利害関係者の要件を満足するソフトウェア製品又はソフトウェアサービスを得るための，方式設計と適格性の確認を実施する。'
+        ],
+        answerIndex: 0,
+        explanation: '要件定義プロセスでは、システムに関わる利害関係者（ステークホルダ）の種類を識別し、ニーズや要望、制約条件を明らかにします。イは企画プロセス、ウはシステム開発プロセス、エはソフトウェア実装プロセスの作業です。'
+      },
+      {
+        id: 'FE-03',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年7月修了 問34（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'UMLのアクティビティ図の特徴はどれか。',
+        choices: [
+          '多くの並行処理を含むシステムの，オブジェクトの振る舞いが記述できる。',
+          'オブジェクト群がどのようにコラボレーションを行うか記述できる。',
+          'クラスの仕様と，クラスの間の静的な関係が記述できる。',
+          'システムのコンポーネント間の物理的な関係が記述できる。'
+        ],
+        answerIndex: 0,
+        explanation: 'アクティビティ図はフローチャートに似た振る舞い図で、処理の流れや条件分岐だけでなく、フォークやジョインを用いて複数の並行処理を含む振る舞いを記述できるのが特徴です。'
+      },
+      {
+        id: 'FE-04',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年1月修了 問34（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'UMLのユースケース図の説明はどれか。',
+        choices: [
+          '外部からのトリガに応じて，オブジェクトの状態がどのように遷移するかを表現する。',
+          'クラスと関連から構成され，システムの静的な構造を表現する。',
+          'システムとアクタの相互作用を表現する。',
+          'データの流れに注目してシステムの機能を表現する。'
+        ],
+        answerIndex: 2,
+        explanation: 'ユースケース図は、システムを利用する人や外部システム（アクタ）とシステムが提供する機能（ユースケース）の相互作用を表します。アはステートマシン図、イはクラス図、エはDFDの説明です。'
+      },
+      {
+        id: 'FE-05',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年12月修了 問36（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: '要求の分析・設計時に使用する状態遷移図の説明として，適切なものはどれか。',
+        choices: [
+          '階層構造の形でプログラムの全体構造を記述する。',
+          '時間の経過や制御信号の変化などの，状態を変化させるきっかけと，変化に伴って実行する動作を記述する。',
+          'システムの機能を概要から詳細へと段階的に記述する。',
+          '処理間のデータの流れをデータフロー，処理，データストア及び外部の四つの記号で記述する。'
+        ],
+        answerIndex: 1,
+        explanation: '状態遷移図は、システムやオブジェクトがとりうる「状態」と、状態を変化させるきっかけ（イベント）、変化に伴って実行する動作（アクション）を記述する図です。'
+      },
+      {
+        id: 'FE-06',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年6月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: '非機能要件の定義で行う作業はどれか。',
+        choices: [
+          '業務を構成する機能間の情報（データ）の流れを明確にする。',
+          'システム開発で用いるプログラム言語に合わせた開発基準，標準の技術要件を作成する。',
+          'システム機能として実現する範囲を定義する。',
+          '他システムとの情報授受などのインタフェースを明確にする。'
+        ],
+        answerIndex: 1,
+        explanation: '非機能要件は、性能・信頼性・セキュリティ・使用性・保守性・技術要件など「機能以外の品質や作り方」に関する要件です。開発基準や標準の技術要件の作成は非機能要件の定義に含まれます。'
+      },
+      {
+        id: 'FE-07',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和5年1月修了 問64（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: '社内の業務システムの要件定義の合意形成の対象者に含まれるのはどれか。',
+        choices: [
+          '開発要員を派遣している派遣元の責任者',
+          'システムの運用・保守を担当している社内部門の責任者',
+          '当システムのRFP発行先の全てのベンダの責任者',
+          'プロジェクト管理で使用する進捗管理ツールの提供元の責任者'
+        ],
+        answerIndex: 1,
+        explanation: '要件定義では、システムを実際に利用する部門だけでなく、運用・保守を担当する社内部門の責任者も利害関係者（ステークホルダ）として合意形成の対象に含める必要があります。'
+      },
+      {
+        id: 'FE-08',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和4年1月修了 問45（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'システムの要求分析時に行うインタビュー実施上の留意点のうち，適切なものはどれか。',
+        choices: [
+          'インタビュー対象者の回答が，事実であるか推測であるかを区別すべきである。',
+          'インタビューの対象者は，その業務を直接行っている担当者に限るべきである。',
+          '質問内容を記入した用紙を事前に渡すことは，避けるべきである。',
+          '質問は，“はい” か “いいえ” で答えられるものに限るべきである。'
+        ],
+        answerIndex: 0,
+        explanation: 'インタビューでは、対象者の発言が「事実」なのか「個人の推測や要望」なのかを明確に区別して記録することが重要です。事前質問票の送付や関係者への幅広いヒアリング、自由回答の質問も有効です。'
+      },
+      {
+        id: 'FE-09',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和3年1月修了 問45（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'E-R図で表せるものはどれか。',
+        choices: [
+          'エンティティ間の関連',
+          'エンティティの型とインスタンスの関連',
+          'データとプロセスの関連',
+          'プロセス間の関連'
+        ],
+        answerIndex: 0,
+        explanation: 'E-R図（Entity-Relationship Diagram）は、システムが扱うデータの構造を「エンティティ（実体）」と「リレーションシップ（エンティティ間の関連）」によって表現する図です。'
+      },
+      {
+        id: 'FE-10',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和2年12月修了 問46（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'システム開発で用いる設計技法のうち，決定表を説明したものはどれか。',
+        choices: [
+          'エンティティを長方形で表し，その関係を線で結んで表現したものである。',
+          '外部インタフェース，プロセス，データストア間でのデータの流れを表現したものである。',
+          '条件の組合せと各組合せに対する動作とを表現したものである。',
+          '処理や選択などの制御の流れを，直線又は矢印で表現したものである。'
+        ],
+        answerIndex: 2,
+        explanation: '決定表（デシジョンテーブル）は、複数の条件の組合せと、それぞれの組合せに対して実行すべき動作を表形式で整理したもので、仕様の抜け漏れ防止やテストケース設計に活用されます。'
+      },
+      {
+        id: 'FE-11',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成22年秋期 問45（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-01.html',
+        category: '要件定義・モデリング',
+        question: 'DFDの表記方法として，適切なものはどれか。',
+        choices: [
+          '2本の平行線は同期を意味し，名前は付けない。',
+          '円には，データを蓄積するファイルの名前を付ける。',
+          '四角には，入力画面や帳票を表す名前を付ける。',
+          '矢印には，データを表す名前を付ける。'
+        ],
+        answerIndex: 3,
+        explanation: 'DFDでは、矢印（データフロー）に流れるデータの名前を付けます。2本の平行線はデータストア（蓄積場所名）、円はプロセス（処理名）、四角は外部実体（データの発生源・行き先）を表します。'
+      },
+      // --- ソフトウェア設計 ---
+      {
+        id: 'FE-12',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年6月修了 問36（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'マイクロサービスアーキテクチャの説明として，適切なものはどれか。',
+        choices: [
+          'アプリケーションとその実行環境をまとめ，一つのOSで動作させることによって，システム資源のオーバーヘッドが少なくなり，高速に起動できる。',
+          'ある物理サーバで動作している仮想サーバを，その仮想サーバで稼働しているソフトウェアを実行状態のまま，別の物理サーバに移動できる。',
+          '各機能は一つのソフトウェアの一部として連結されているので，ある機能に変更が生じた場合は，ソフトウェア全体を作り直す必要がある。',
+          'ソフトウェアを互いに独立した単一機能に分割し，それらを連結させて全体の機能を実現するので，ある機能内の変更がほかに影響を及ぼさない。'
+        ],
+        answerIndex: 3,
+        explanation: 'マイクロサービスアーキテクチャは、独立した小さなサービスに機能を分割しAPI等で連携させる構成で、一部機能の変更が他に影響しにくいのが特徴です。アはコンテナ型仮想化、イはライブマイグレーション、ウはモノリシックアーキテクチャです。'
+      },
+      {
+        id: 'FE-13',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年6月修了 問38（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: '再利用可能な部品として開発されたプログラムを組み合わせて，アプリケーションを構築できるようにしたものはどれか。',
+        choices: ['アプレット', 'コンポーネントウェア', 'スクリプト', 'デザインパターン'],
+        answerIndex: 1,
+        explanation: 'コンポーネントウェアは、再利用可能なソフトウェア部品（コンポーネント）を組み合わせてアプリケーションを構築する仕組みやソフトウェアを指します。'
+      },
+      {
+        id: 'FE-14',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年1月修了 問35（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向の考え方に基づくとき，一般に “自動車” のサブクラスといえるものはどれか。',
+        choices: ['エンジン', '製造番号', 'タイヤ', 'トラック'],
+        answerIndex: 3,
+        explanation: 'サブクラスはスーパークラスの「一種である（is-a関係）」という関係にあります。「トラックは自動車の一種である」が成り立つため、トラックが自動車のサブクラスです。エンジンやタイヤは部品（part-of関係）、製造番号は属性です。'
+      },
+      {
+        id: 'FE-15',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年12月修了 問35（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向における基底クラスと派生クラスの関係にあるものはどれか。',
+        choices: ['“会社” と “社員”', '“自動車” と “エンジン”', '“図形” と “三角形”', '“人間” と “頭”'],
+        answerIndex: 2,
+        explanation: '基底クラス（スーパークラス）と派生クラス（サブクラス）はis-a関係（〜は〜の一種）です。「三角形は図形の一種である」が成り立つため、ウが正解です。'
+      },
+      {
+        id: 'FE-16',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年7月修了 問35（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向におけるクラスとインスタンスとの関係のうち，適切なものはどれか。',
+        choices: [
+          'インスタンスはクラスの仕様を定義したものである。',
+          'クラスの定義に基づいてインスタンスが生成される。',
+          '一つのインスタンスに対して，複数のクラスが対応する。',
+          '一つのクラスに対して，インスタンスはただ一つ存在する。'
+        ],
+        answerIndex: 1,
+        explanation: 'クラスはオブジェクトの設計図（型）であり、クラスの定義に基づいて具体的な実体であるインスタンスが生成されます。1つのクラスから複数のインスタンスを生成できます。'
+      },
+      {
+        id: 'FE-17',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年7月修了 問36（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0707-36.html',
+        category: 'ソフトウェア設計',
+        question: 'モジュール間の情報の受渡しがパラメタだけで行われる，結合度が最も弱いモジュール結合はどれか。',
+        choices: ['共通結合', '制御結合', 'データ結合', '内容結合'],
+        answerIndex: 2,
+        explanation: 'データ結合は、必要なデータ項目だけを引数（パラメタ）として受け渡す結合であり、モジュール結合度の中で最も弱く（独立性が高く）望ましい結合です。'
+      },
+      {
+        id: 'FE-18',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年6月修了 問35（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向におけるカプセル化を説明したものはどれか。',
+        choices: [
+          '同じ性質をもつ複数のオブジェクトを抽象化して，整理すること',
+          '基底クラスの性質を派生クラスに受け継がせること',
+          'クラス間に共通する性質を抽出し，基底クラスを作ること',
+          'データとそれを操作する手続を一つのオブジェクトにして，データと手続の詳細をオブジェクトの外部から隠蔽すること'
+        ],
+        answerIndex: 3,
+        explanation: 'カプセル化とは、データ（属性）とそれを操作する手続（メソッド）を1つのオブジェクトにまとめ、内部の詳細を外部から隠蔽してインタフェース経由でのみ操作させる仕組みです。'
+      },
+      {
+        id: 'FE-19',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年6月修了 問36（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0706-36.html',
+        category: 'ソフトウェア設計',
+        question: 'システムの外部設計を完了させるとき，顧客から承認を受けるものはどれか。',
+        choices: ['画面レイアウト', 'システム開発計画', '物理データベース仕様', 'プログラムの流れ図'],
+        answerIndex: 0,
+        explanation: '外部設計は利用者から見える外部仕様（画面や帳票のレイアウトなど）を設計する工程であり、完了時に顧客から承認を受けます。'
+      },
+      {
+        id: 'FE-20',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年公開問題 問12（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向プログラミングの特徴のうち，異なるクラスのオブジェクトを同一のインタフェースで操作したときに，操作対象クラスに応じた異なる動作を可能にすることを何と呼ぶか。',
+        choices: ['委譲', '継承', 'コンポジション', '多相性'],
+        answerIndex: 3,
+        explanation: '多相性（ポリモーフィズム）は、同じメソッド名（インタフェース）で呼び出しても、受け取るオブジェクトのクラスに応じて異なる動作を実行できる性質です。'
+      },
+      {
+        id: 'FE-21',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年12月修了 問35（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向において，あるクラスの属性や機能がサブクラスで利用できることを何というか。',
+        choices: ['オーバーライド', 'カプセル化', '継承', '多相性'],
+        answerIndex: 2,
+        explanation: '上位クラス（スーパークラス）の属性や機能を下位クラス（サブクラス）が引き継いで利用できる仕組みを継承（インヘリタンス）といいます。'
+      },
+      {
+        id: 'FE-22',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和4年1月修了 問46（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0401-46.html',
+        category: 'ソフトウェア設計',
+        question: 'モジュール設計書を基にモジュール強度を評価した。適切な評価はどれか。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1">
+            <div class="font-semibold text-slate-800">〔モジュール設計書（抜粋）〕</div>
+            <p>上位モジュールから渡される処理コードに対応した処理をする。処理コードが “I” のときは挿入処理，処理コードが “U” のときは更新処理，処理コードが “D” のときは削除処理である。</p>
+          </div>
+        `,
+        choices: [
+          'これは “暗合的強度” のモジュールである。モジュール内の機能間に特別な関係はなく，むしろ他のモジュールとの強い関係性をもつ可能性が高いので，モジュール分割をやり直した方がよい。',
+          'これは “情報的強度” のモジュールである。同一の情報を扱う複数の機能を，つのモジュールにまとめている。モジュール内に各処理の入口点を設けているので，制御の結びつきがなく，これ以上のモジュール分割は不要である。',
+          'これは “連絡的強度” のモジュールである。モジュール内でデータの受渡し又は参照を行いながら，複数の機能を逐次的に実行している。再度見直しを図り，必要に応じて更にモジュール分割を行った方がよい。',
+          'これは “論理的強度” のモジュールである。関連した幾つかの機能を含み，パラメタによっていずれかの機能を選択して実行している。現状では大きな問題となっていないとしても，仕様変更に伴うパラメタの変更による影響を最小限に抑えるために，機能ごとにモジュールを分割するか，機能ごとの入口点を設ける方がよい。'
+        ],
+        answerIndex: 3,
+        explanation: '上位モジュールから渡されたパラメタ（処理コード）によって処理を選択・実行しているため、論理的強度のモジュールに該当します。'
+      },
+      {
+        id: 'FE-23',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成21年12月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: '安全性や信頼性について，次の方針でプログラム設計を行う場合，その方針を表す用語はどれか。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700">
+            “不特定多数の人が使用するプログラムには，自分だけが使用するプログラムに比べて，より多くのデータチェックの機能を組み込む。プログラムが処理できるデータの前提条件を文書に書いておくだけでなく，その前提を満たしていないデータが実際に入力されたときは，エラーメッセージを表示して再入力を促すようにプログラムを作る。”
+          </div>
+        `,
+        choices: ['フールプルーフ', 'フェールセーフ', 'フェールソフト', 'フォールトトレラント'],
+        answerIndex: 0,
+        explanation: '利用者が誤った操作や不正なデータ入力を行っても、システムが危険な状態になったり誤動作したりしないように防ぐ設計方針をフールプルーフといいます。'
+      },
+      {
+        id: 'FE-24',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成25年6月修了 問53（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: 'ソフトウェア設計',
+        question: '外部設計及び内部設計の説明のうち，適切なものはどれか。',
+        choices: [
+          '外部設計ではシステムを幾つかのプログラムに分割し，内部設計ではプログラムごとのDFDを作成する。',
+          '外部設計ではデータ項目を洗い出して論理データ構造を決定し，内部設計では物理データ構造，データの処理方式やチェック方式などを決定する。',
+          '外部設計と内部設計の遂行順序は，基本計画における利用者の要求に基づいて決定される。',
+          '外部設計はコンピュータ側から見たシステム設計であり，内部設計は利用者側から見たシステム設計である。'
+        ],
+        answerIndex: 1,
+        explanation: '外部設計では利用者側から見た仕様（画面・帳票・論理データ構造など）を決定し、内部設計では開発者・コンピュータ側から見た実装仕様（物理データ構造・処理方式・モジュール分割など）を決定します。'
+      },
+      // --- テスト技法 ---
+      {
+        id: 'FE-25',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年6月修了 問37（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0806-37.html',
+        category: 'テスト技法',
+        question: 'ブラックボックステストのテストケースを設計するときに使用する技法はどれか。',
+        choices: ['条件網羅', '同値分割', '判定条件網羅', '命令網羅'],
+        answerIndex: 1,
+        explanation: '同値分割は、入力の範囲を同じ扱いになる同値クラスに分け、代表値を選んでテストするブラックボックステストの技法です。他の3つはホワイトボックステストの網羅基準です。'
+      },
+      {
+        id: 'FE-26',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年6月修了 問37（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: 'テスト技法',
+        question: 'プログラムの流れ図で示される部分（判定条件：A＞6 or B＝0）に関するテストデータを，判定条件網羅（decision coverage）によって設定した。このテストデータを複数条件網羅（multiple condition coverage）による設定に変更するとき，加えるべきテストデータのうち，適切なものはどれか。ここで，（）で囲んだ部分は，一組みのテストデータを表すものとする。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700">
+            <span class="font-semibold">・判定条件網羅によるテストデータ：</span>（A=4，B=1），（A=5，B=0）
+          </div>
+        `,
+        choices: [
+          '（A=3，B=0），（A=7，B=2）',
+          '（A=3，B=2），（A=8，B=0）',
+          '（A=4，B=0），（A=8，B=0）',
+          '（A=7，B=0），（A=8，B=2）'
+        ],
+        answerIndex: 3,
+        explanation: '既存データは (A=4, B=1) が「偽・偽」、(A=5, B=0) が「偽・真」です。複数条件網羅では「A＞6」と「B=0」の真偽4通りすべてが必要なため、不足している「真・真」(A=7, B=0) と「真・偽」(A=8, B=2) の組であるエを加えます。'
+      },
+      {
+        id: 'FE-27',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年1月修了 問37（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-04.html',
+        category: 'テスト技法',
+        question: 'トップダウン方式で結合テストを行う場合に，必要となるものはどれか。',
+        choices: ['エミュレータ', 'スタブ', 'ドライバ', 'トレーサ'],
+        answerIndex: 1,
+        explanation: 'トップダウン方式の結合テストでは、上位モジュールから順に結合するため、まだ完成していない下位モジュールの代替となる仮モジュール「スタブ」が必要です。'
+      },
+      {
+        id: 'FE-28',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年12月修了 問37（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0612-37.html',
+        category: 'テスト技法',
+        question: 'ブラックボックステストにおけるテストケースの設計方法として，適切なものはどれか。',
+        choices: [
+          'プログラム仕様書の作成又はコーディングが終了した段階で，仕様書やソースリストを参照して，テストケースを設計する。',
+          'プログラムの機能仕様やインタフェースの仕様に基づいて，テストケースを設計する。',
+          'プログラムの処理手順や内部構造に基づいて，テストケースを設計する。',
+          'プログラムの全ての条件判定で，真と偽をそれぞれ1回以上実行させることを基準に，テストケースを設計する。'
+        ],
+        answerIndex: 1,
+        explanation: 'ブラックボックステストは、プログラムの内部構造を見ずに、外部から見た機能仕様やインタフェース仕様に基づいてテストケースを設計します。'
+      },
+      {
+        id: 'FE-29',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和4年7月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-04.html',
+        category: 'テスト技法',
+        question: 'ある販売会社では，本社に設置したサーバのデータを自社ネットワークを介して，全国の事業所に提供するアプリケーションを開発している。システムテストを本社内のLAN環境で行うとき，この環境下のテストでは検証することが困難な項目はどれか。ここで，自社ネットワークは，本社及び各事業所内のLANと，本社と各事業所とを接続する通信回線とから構成されている。',
+        choices: [
+          'アプリケーションプログラムの処理時間',
+          '応答時間',
+          'サーバが過負荷時の画面の動作',
+          'サーバの処理能力'
+        ],
+        answerIndex: 1,
+        explanation: '実運用時の応答時間（レスポンスタイム）には、本社と各事業所を結ぶ外部通信回線の伝送遅延も含まれます。本社内LANのみの環境ではこの回線を通らないため、実際の応答時間を検証するのは困難です。'
+      },
+      {
+        id: 'FE-30',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和4年7月修了 問49（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0407-49.html',
+        category: 'テスト技法',
+        question: 'テストで使用するスタブ又はドライバの説明のうち，適切なものはどれか。',
+        choices: [
+          'スタブは，テスト対象モジュールからの戻り値の表示・印刷を行う。',
+          'スタブは，テスト対象モジュールを呼び出すモジュールである。',
+          'ドライバは，テスト対象モジュールから呼び出されるモジュールである。',
+          'ドライバは，引数を渡してテスト対象モジュールを呼び出す。'
+        ],
+        answerIndex: 3,
+        explanation: 'ドライバは、テスト対象モジュールを呼び出す側の仮モジュールであり、引数を渡して呼び出し、戻り値の確認等を行います。スタブは呼び出される側の仮モジュールです。'
+      },
+      {
+        id: 'FE-31',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和3年6月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: 'テスト技法',
+        question: '単一の入り口をもち，入力項目を用いた複数の判断を含むプログラムのテストケースを設計する。命令網羅と判定条件網羅の関係のうち，適切なものはどれか。',
+        choices: [
+          '判定条件網羅を満足しても，命令網羅を満足しない場合がある。',
+          '判定条件網羅を満足するならば，命令網羅も満足する。',
+          '命令網羅を満足しなくても，判定条件網羅を満足する場合がある。',
+          '命令網羅を満足するならば，判定条件網羅も満足する。'
+        ],
+        answerIndex: 1,
+        explanation: '判定条件網羅（分岐網羅）はすべての分岐の真偽両方を通過するため、到達可能なすべての命令も実行され、命令網羅を必ず包含します。'
+      },
+      {
+        id: 'FE-32',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和2年6月修了 問46（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: 'テスト技法',
+        question: 'ブラックボックステストに関する記述として，最も適切なものはどれか。',
+        choices: [
+          'テストデータの作成基準として，プログラムの命令や分岐に対する網羅率を使用する。',
+          '被テストプログラムに冗長なコードがあっても検出できない。',
+          'プログラムの内部構造に着目し，必要な部分が実行されたかどうかを検証する。',
+          '分岐命令やモジュールの数が増えると，テストデータが急増する。'
+        ],
+        answerIndex: 1,
+        explanation: 'ブラックボックステストは外部仕様どおりに入出力が動作するかのみを確認するため、内部に実行されない冗長なコード（デッドコード等）が含まれていても検出できません。'
+      },
+      {
+        id: 'FE-33',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和2年6月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-04.html',
+        category: 'テスト技法',
+        question: 'ボトムアップテストの特徴として，適切なものはどれか。',
+        choices: [
+          '開発の初期の段階では，並行作業が困難である。',
+          'スタブが必要である。',
+          'テスト済みの上位モジュールが必要である。',
+          'ドライバが必要である。'
+        ],
+        answerIndex: 3,
+        explanation: 'ボトムアップテストは下位のモジュールから順に結合してテストするため、上位モジュールの代わりとなる仮モジュール「ドライバ」が必要です。下位から並行してテストを進めやすい特徴があります。'
+      },
+      {
+        id: 'FE-34', tags: ['calc'],
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成28年秋期 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: 'テスト技法',
+        question: '整数1～1,000を有効とする入力値が，1～100の場合は処理Aを，101～1,000の場合は処理Bを実行する入力処理モジュールを，同値分割法と境界値分析によってテストする。次の条件でテストするとき，テストデータの最小個数は幾つか。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1">
+            <div class="font-semibold text-slate-800">〔条件〕</div>
+            <p>① 有効同値クラスの1クラスにつき，一つの値をテストデータとする。ただし，テストする値は境界値でないものとする。</p>
+            <p>② 有効同値クラス，無効同値クラスの全ての境界値をテストデータとする。</p>
+          </div>
+        `,
+        choices: ['5', '6', '7', '8'],
+        answerIndex: 3,
+        explanation: '条件①より有効同値クラス（1～100、101～1,000）から境界値以外の代表値を各1個（計2個）。条件②より境界値（0, 1, 100, 101, 1,000, 1,001）の6個。合計 2 + 6 = 8個です。'
+      },
+      {
+        id: 'FE-35',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成25年春期 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-04.html',
+        category: 'テスト技法',
+        question: 'ストレステストの目的はどれか。',
+        choices: [
+          'システムに要求されている処理能力の限界状態における動作を確認する。',
+          '実際に利用者に使ってもらうことによって，システムの使いやすさを評価する。',
+          '標準的なプログラムの実行時間を計測することによって，他のコンピュータと性能を比較する。',
+          'プログラムの修正又は変更によって他の機能が意図しない影響を受けていないことを確認する。'
+        ],
+        answerIndex: 0,
+        explanation: 'ストレステスト（負荷試験・過負荷テスト）は、想定以上の高負荷や限界状態を与えたときにシステムがどのように動作・耐えるかを確認するテストです。エはリグレッションテストの説明です。'
+      },
+      {
+        id: 'FE-36',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成21年7月修了 問47（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: 'テスト技法',
+        question: 'プログラムの誤りの一つに，繰返し処理の判定条件として A≧a とすべきところ A＞a とコーディングすることがある。このような誤りを見つけ出すために有効なテストケース設計技法はどれか。ここで，Aは変数，aは定数とする。',
+        choices: ['限界値分析', '条件網羅', '同値分割', '分岐網羅'],
+        answerIndex: 0,
+        explanation: '「≧」と「＞」の取り違えは境界値（A＝a）で振る舞いが異なるため、境界値とその前後の値をテストする限界値分析（境界値分析）が最も有効です。'
+      },
+      {
+        id: 'FE-37',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成21年6月修了 問48（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: 'テスト技法',
+        question: 'ホワイトボックステスト法によってプログラムをテストする。テストの網羅性の低いものから順に並べたものはどれか。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1">
+            <p><strong>条件A：</strong>プログラム中のすべての経路が，少なくとも一回は実行される。</p>
+            <p><strong>条件B：</strong>プログラム中のすべての実行文が，少なくとも一回は実行される。</p>
+            <p><strong>条件C：</strong>プログラム中のすべての分岐点におけるそれぞれの分岐方向が，少なくとも一回は実行される。</p>
+          </div>
+        `,
+        choices: ['A，B，C', 'A，C，B', 'B，A，C', 'B，C，A'],
+        answerIndex: 3,
+        explanation: '条件Bは命令網羅、条件Cは判定条件網羅（分岐網羅）、条件Aは経路網羅です。網羅性は「命令網羅(B) ＜ 判定条件網羅(C) ＜ 経路網羅(A)」の順に高くなります。'
+      },
+      // --- 品質管理・レビュー ---
+      {
+        id: 'FE-38',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年1月修了 問36（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: '品質管理・レビュー',
+        question: 'デザインレビューを実施するねらいとして，適切なものはどれか。',
+        choices: [
+          '開発スケジュールを見直し，実現可能なスケジュールに変更する。',
+          '仕様の不備や設計の誤りなどを早期に発見し，手戻り工数の削減を図る。',
+          '設計工程での誤りの混入を防止し，テストを簡略化して，開発効率の向上を図る。',
+          '設計の品質を向上させることで，開発規模見積りの精度の向上を図る。'
+        ],
+        answerIndex: 1,
+        explanation: 'デザインレビューは、設計工程の段階で仕様の不備や設計の誤りを早期に発見し、後工程での大きな手戻り工数を削減することがねらいです。'
+      },
+      {
+        id: 'FE-39',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年7月修了 問37（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: '品質管理・レビュー',
+        question: 'ソフトウェアのテストツールの説明のうち，静的テストを支援する静的解析ツールのものはどれか。',
+        choices: [
+          '指定された条件のテストデータや，プログラムの入力ファイルを自動的に生成する。',
+          'テストの実行結果を基に，命令の網羅率や分岐の網羅率を自動的に計測し，分析する。',
+          'プログラム中に文法上の誤りや論理的な誤りなどがあるかどうかを，ソースコードを分析して調べる。',
+          'モジュールの呼出し回数や実行時間，実行文の実行回数などの，プログラム実行時の動作特性に関するデータを計測する。'
+        ],
+        answerIndex: 2,
+        explanation: '静的解析ツールは、プログラムを実行せずにソースコードを分析し、文法上の誤りや未使用変数、論理的な誤りなどを検出します。'
+      },
+      {
+        id: 'FE-40',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年6月修了 問36（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: '品質管理・レビュー',
+        question: 'ソフトウェアの使用性を向上させる施策として，適切なものはどれか。',
+        choices: [
+          'オンラインヘルプを充実させ，利用方法を理解しやすくする。',
+          '外部インタフェースを見直し，連携できる他システムを増やす。',
+          '機能を追加し，業務の遂行においてシステムを利用できる範囲を拡大する。',
+          'データの複製を分散して配置し，装置の故障によるデータ損失のリスクを減らす。'
+        ],
+        answerIndex: 0,
+        explanation: '使用性（ユーザビリティ）は、利用者がソフトウェアを理解しやすく操作しやすい度合いです。オンラインヘルプの充実は使用性を向上させます。イは互換性、ウは機能適合性、エは信頼性の向上施策です。'
+      },
+      {
+        id: 'FE-41', tags: ['calc'],
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和5年1月修了 問47（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: '品質管理・レビュー',
+        question: 'バグ埋込み法によってソフトウェア内に残存するバグを推定する。テストによって現在までに発見されたバグは48個であり，総埋込みバグ22個のうち，テストによって発見されたものは16個であった。あと幾つのバグが潜在していると推定されるか。ここで，埋込みバグの発見数とソフトウェアのバグの発見数は比例するものとする。',
+        choices: ['6', '10', '18', '22'],
+        answerIndex: 2,
+        explanation: '16 / 22 = 48 / N より、もともとのバグ総数 N = 66個。すでに48個発見されているため、潜在バグ数は 66 - 48 = 18個と推定されます。'
+      },
+      {
+        id: 'FE-42',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成30年1月修了 問49（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: '品質管理・レビュー',
+        question: '表は，あるソフトウェアにおける品質特性の測定方法と受入れ可能な基準値を示している。a〜c に入る品質特性の組合せはどれか。',
+        tableHtml: `
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">品質特性</th>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">測定方法</th>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">受入れ可能な基準値</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr><td class="border border-slate-200 px-2.5 py-1.5">機能性</td><td class="border border-slate-200 px-2.5 py-1.5">必須な要求仕様のうち実現できた割合</td><td class="border border-slate-200 px-2.5 py-1.5">100%</td></tr>
+                <tr><td class="border border-slate-200 px-2.5 py-1.5 font-bold text-indigo-700">a</td><td class="border border-slate-200 px-2.5 py-1.5">特定の機能の使い方を学ぶのに必要な時間</td><td class="border border-slate-200 px-2.5 py-1.5">10分未満</td></tr>
+                <tr><td class="border border-slate-200 px-2.5 py-1.5 font-bold text-indigo-700">b</td><td class="border border-slate-200 px-2.5 py-1.5">類似の変更に対して変更が必要なモジュール数</td><td class="border border-slate-200 px-2.5 py-1.5">1モジュール</td></tr>
+                <tr><td class="border border-slate-200 px-2.5 py-1.5 font-bold text-indigo-700">c</td><td class="border border-slate-200 px-2.5 py-1.5">処理を要求してから応答が返るまでの時間</td><td class="border border-slate-200 px-2.5 py-1.5">5秒未満</td></tr>
+                <tr><td class="border border-slate-200 px-2.5 py-1.5">信頼性</td><td class="border border-slate-200 px-2.5 py-1.5">特定の運用期間中の停止時間</td><td class="border border-slate-200 px-2.5 py-1.5">年間8時間以内</td></tr>
+                <tr><td class="border border-slate-200 px-2.5 py-1.5">移植性</td><td class="border border-slate-200 px-2.5 py-1.5">他OS上で動作させるため再コンパイルが必要な数</td><td class="border border-slate-200 px-2.5 py-1.5">6モジュール未満</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        choices: [
+          'a：効率性，b：使用性，c：保守性',
+          'a：効率性，b：保守性，c：使用性',
+          'a：使用性，b：効率性，c：保守性',
+          'a：使用性，b：保守性，c：効率性'
+        ],
+        answerIndex: 3,
+        explanation: 'aは習得のしやすさ（使用性）、bは変更のしやすさ（保守性）、cは応答時間（効率性）に該当します。'
+      },
+      {
+        id: 'FE-43',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成29年春期 問47（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: '品質管理・レビュー',
+        question: 'ソフトウェアのレビュー方法の説明のうち，インスペクションはどれか。',
+        choices: [
+          '作成者を含めた複数人の関係者が参加して会議形式で行う。レビュー対象となる成果物を作成者が説明し，参加者が質問やコメントをする。',
+          '参加者が順番に司会者とレビュアになる。司会者の進行によって，レビュア全員が順番にコメントをし，全員が発言したら，司会者を交代して次のテーマに移る。',
+          'モデレータが全体のコーディネートを行い，参加者が明確な役割をもってチェックリストなどに基づいたコメントをし，正式な記録を残す。',
+          'レビュー対象となる成果物を複数のレビュアに配布又は回覧して，レビュアがコメントをする。'
+        ],
+        answerIndex: 2,
+        explanation: 'インスペクションは、モデレータを中心に役割を明確化し、チェックリスト等を用いて欠陥を検出・正式記録を残す最も厳格なレビュー手法です。アはウォークスルー、イはラウンドロビンレビュー、エはパスアラウンドです。'
+      },
+      {
+        id: 'FE-44',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成27年秋期 問46（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-02.html',
+        category: '品質管理・レビュー',
+        question: 'レビュー技法の一つであるインスペクションにおけるモデレータの役割はどれか。',
+        choices: [
+          'レビューで提起された欠陥，課題，コメントを記録する。',
+          'レビューで発見された欠陥を修正する。',
+          'レビューの対象となる資料を，他のレビュー参加者に説明する。',
+          'レビューを主導し，参加者にそれぞれの役割を果たさせるようにする。'
+        ],
+        answerIndex: 3,
+        explanation: 'モデレータはインスペクションの進行役であり、レビュー全体を主導して参加者がそれぞれの役割を果たせるようにコーディネートします。アは記録係、イは作成者、ウは読み手の役割です。'
+      },
+      {
+        id: 'FE-45',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成22年12月修了 問50（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-12-03.html',
+        category: '品質管理・レビュー',
+        question: 'ソフトウェアのテスト工程において，バグ管理図を用いて，テストの進捗状況とソフトウェアの品質を判断したい。このときの考え方のうち，最も適切なものはどれか。',
+        choices: [
+          'テスト工程の前半で予想以上にバグが検出され，スケジュールが遅れたので，スケジュールの見直しを行い，数日遅れでテスト終了の判断をした。',
+          'テスト項目がスケジュールどおりに消化されていれば，バグ摘出の累積件数が増加しなくても，ソフトウェアの品質は高いと判断できる。',
+          'テスト項目消化の累積件数，バグ摘出の累積件数及び未解決バグの件数の推移がすべて横ばいになった場合は，解決困難なバグに直面しているかどうかを確認する必要がある。',
+          'バグ摘出の累積件数の推移とテスト項目の未消化件数の推移から，テスト終了の時期をほぼ正確に予測できる。'
+        ],
+        answerIndex: 2,
+        explanation: 'テスト項目消化数・バグ摘出数・未解決バグ数がすべて横ばいになっているときは、重大または解決困難なバグが原因でテスト自体が先に進めない状態に陥っている可能性を確認する必要があります。'
+      },
+      // --- 開発プロセス・手法 ---
+      {
+        id: 'FE-46',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年7月修了 問40（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'アジャイル開発のプラクティスであるレトロスペクティブで用いる手法の一つであって，“やってみて良かったので継続すること”，“問題だったこと”，“次のイテレーションで取り組むこと”を話し合って，イテレーションの改善点を明確にするために用いる手法はどれか。',
+        choices: ['KPT', 'タイムライン', 'チームレーダー', 'ドット投票'],
+        answerIndex: 0,
+        explanation: 'KPT（Keep：続けること、Problem：問題だったこと、Try：次に挑戦すること）の3つの観点で振り返りを行う手法です。'
+      },
+      {
+        id: 'FE-47',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年6月修了 問39（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'スクラムにおけるプロダクトオーナーの責任として，適切なものはどれか。',
+        choices: [
+          'スクラムチームの進捗を妨げる問題を取り除くように働き掛ける。',
+          'チーム全体が自律的に協働できるように支援する。',
+          'プロダクトバックログアイテムを作成して優先順位付けをする。',
+          'プロダクトバックログの管理を支援する。'
+        ],
+        answerIndex: 2,
+        explanation: 'プロダクトオーナーはプロダクトの価値を最大化する責任を持ち、プロダクトバックログアイテムの作成と優先順位付けを行います。ア・イ・エはスクラムマスターの役割です。'
+      },
+      {
+        id: 'FE-48',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年6月修了 問40（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'テスト駆動開発において典型的な三つの手順を繰り返し，目的のコードを作成するとき，手順1，手順2に続いて実施するものはどれか。ここで，目的のコードとは作成するモジュールのコードであり，テストコードとはテストツール上でモジュールを動作させる条件を指定するコードである。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1">
+            <p><strong>手順1：</strong>今回実装する目的のコードに対するテストコードを書き，テストを実行して失敗させる。</p>
+            <p><strong>手順2：</strong>テストの成功を主眼とした目的のコードを書き，手順1で失敗したテストを成功させる。</p>
+          </div>
+        `,
+        choices: [
+          '機能を維持しつつ，目的のコードの可読性，保守性などを高めるために，リファクタリングを行う。',
+          '次回に実装する目的のコードの規模を見積もるために，プランニングポーカーを行う。',
+          '目的のコードの実装が完了したかどうかを判断するために，レトロスペクティブを行う。',
+          '目的のコードのテストが完了したことを確認するために，インセプションデッキを作成する。'
+        ],
+        answerIndex: 0,
+        explanation: 'テスト駆動開発（TDD）のサイクルは「レッド（テスト失敗）→グリーン（テスト成功）→リファクタリング（構造改善）」の3手順で繰り返します。'
+      },
+      {
+        id: 'FE-49',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和8年1月修了 問39（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'アジャイル開発手法の説明のうち，スクラムのものはどれか。',
+        choices: [
+          'コミュニケーション，シンプル，フィードバック，勇気，尊重の五つの価値を基礎とし，テスト駆動型開発，ペアプログラミング，リファクタリングなどのプラクティスを推奨する。',
+          '推測（プロジェクト立上げ，適応的サイクル計画），協調（並行コンポーネント開発），学習（品質レビュー，最終QA/リリース）のライフサイクルをもつ。',
+          'プロダクトオーナーなどの役割，スプリントレビューなどのイベント，プロダクトバックログなどの作成物，及びルールから成る。',
+          'モデルの全体像を作成した上で，優先度を付けた詳細なフィーチャリストを作成し，フィーチャを単位として計画し，フィーチャごとの設計と構築とを繰り返す。'
+        ],
+        answerIndex: 2,
+        explanation: 'スクラムは役割（プロダクトオーナー・スクラムマスター・開発者）、イベント（スプリントレビュー等）、作成物（プロダクトバックログ等）およびルールで構成されます。アはXP、イはASD、エはFDDの説明です。'
+      },
+      {
+        id: 'FE-50',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年12月修了 問39（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'スクラムでは，一定の期間で区切ったスプリントを繰り返して開発を進める。各スプリントで実施するスクラムイベントの順序のうち，適切なものはどれか。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1">
+            <div class="font-semibold text-slate-800">〔スクラムイベント〕</div>
+            <p>1：スプリントプランニング　2：スプリントレトロスペクティブ　3：スプリントレビュー　4：デイリースクラム</p>
+          </div>
+        `,
+        choices: ['1 → 4 → 2 → 3', '1 → 4 → 3 → 2', '4 → 1 → 2 → 3', '4 → 1 → 3 → 2'],
+        answerIndex: 1,
+        explanation: 'スプリントの最初にスプリントプランニング(1)、期間中毎日デイリースクラム(4)、スプリント終盤に成果物を確認するスプリントレビュー(3)、最後に振り返りのスプリントレトロスペクティブ(2)を行います。'
+      },
+      {
+        id: 'FE-51',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年6月修了 問38（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'ソフトウェアのリバースエンジニアリングの説明はどれか。',
+        choices: [
+          '開発支援ツールなどを用いて，設計情報からソースコードを自動生成する。',
+          '外部から見たときの振る舞いを変えずに，ソフトウェアの内部構造を変える。',
+          '既存のソフトウェアを解析し，その仕様や構造を明らかにする。',
+          '既存のソフトウェアを分析し理解した上で，ソフトウェア全体を新しく構築し直す。'
+        ],
+        answerIndex: 2,
+        explanation: 'リバースエンジニアリングは、既存のソフトウェア（ソースコードや実行ファイル等）を解析して仕様や設計構造を明らかにする手法です。アはフォワードエンジニアリング、イはリファクタリング、エはリエンジニアリングです。'
+      },
+      {
+        id: 'FE-52',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和7年6月修了 問39（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'アジャイル開発の手法の一つであるスクラムにおいて，決められた期間におけるスクラムチームの生産量を相対的に表現するとき，尺度として用いるものはどれか。',
+        choices: ['スプリント', 'スプリントレトロスペクティブ', 'バックログ', 'ベロシティ'],
+        answerIndex: 3,
+        explanation: 'ベロシティ（Velocity）は、1つのスプリントでスクラムチームが完了させた作業量（ストーリーポイントの合計など）を相対的に表す尺度です。'
+      },
+      {
+        id: 'FE-53',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年7月修了 問40（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0607-40.html',
+        category: '開発プロセス・手法',
+        question: 'エクストリームプログラミング（XP）におけるリファクタリングの説明はどれか。',
+        choices: [
+          '外部から見た動作を変えずにプログラムをより良く作り直すこと',
+          'コーチがチームメンバの意識を高めること',
+          'プログラミングとテストを繰り返し行うこと',
+          'プログラムを作成するよりも先にテストケースを考えること'
+        ],
+        answerIndex: 0,
+        explanation: 'リファクタリングは、プログラムの外部から見た振る舞い（動作）を変えることなく、内部構造を整理して可読性・保守性を高める活動です。'
+      },
+      {
+        id: 'FE-54',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年7月修了 問39（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'アジャイル開発手法の一つであるスクラムでは，プロダクトオーナ，スクラムマスタ，開発者でスクラムチームを構成する。スクラムマスタが行うこととして，最も適切なものはどれか。',
+        choices: [
+          '各スプリントの終わりにプロダクトインクリメントのリリースの可否を判断する。',
+          'スクラムの理論とプラクティスを全員が理解するように支援する。',
+          'プロダクトバックログアイテムを明確に表現する。',
+          'プロダクトバックログの優先順位を決定する。'
+        ],
+        answerIndex: 1,
+        explanation: 'スクラムマスターは、スクラムの理論とプラクティスを全員が理解・実践できるように支援し、障害を取り除く役割を担います。ア・ウ・エはプロダクトオーナーの責任です。'
+      },
+      {
+        id: 'FE-55',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和6年公開問題 問5（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: '複数のWebサービスの入出力処理を連結させて新たなサービスを提供する，“ロジックマッシュアップ” の例はどれか。',
+        choices: [
+          '利用者が選択した飲食店情報のページを表示する際に，他のWebサービスが提供する地図コンテンツをアクセスマップとして表示する。',
+          '利用者が選択した投資商品の情報を表示する際に，関連する経済指標のデータを複数のWebサービスから取得し，グラフに加工して表示する。',
+          '利用者が入力した予算の範囲で宿泊可能な施設のリストを他のWebサービスから取得し，それらの宿泊施設の空室状況を別のWebサービスから取得して表示する。',
+          '利用者がマウスのドラッグで地図を操作した際に，Webページ全体ではなく一部を読み直すことによって地図をスクロールして表示する。'
+        ],
+        answerIndex: 2,
+        explanation: 'あるWebサービスの出力を別のWebサービスの入力に渡して処理を連結する形態がロジックマッシュアップです。宿泊施設リストを取得し、その結果を使って空室状況を取得するウが該当します。'
+      },
+      {
+        id: 'FE-56',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和5年6月修了 問38（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'プロトタイピングモデルの特徴として，適切なものはどれか。',
+        choices: [
+          '開発初期段階での試作を通して，ユーザインタフェースの確定や，応答性などの性能確認を行い，後続段階での仕様変更による手戻りのリスクを減少させる。',
+          '開発プロセスを繰り返しながら改良していく成長型モデルの一種である。各繰返しで，開発コストや品質などからリスクを評価し，リスクが最小となるプロセスをとる。',
+          '短期間でシステム開発工程を一通り行って部分的に機能を完成させ，この作業を繰り返し，段階的にシステム全体を仕上げる。',
+          '要求分析，システム設計，製造，テストの順に実行され，大規模システムの開発に向いている。'
+        ],
+        answerIndex: 0,
+        explanation: 'プロトタイピングモデルは、開発初期に試作品（プロトタイプ）を作って利用者に確認してもらうことで、認識齟齬や後工程での手戻りリスクを減らす手法です。イはスパイラル、ウはインクリメンタル、エはウォーターフォールモデルです。'
+      },
+      {
+        id: 'FE-57',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和4年6月修了 問49（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-R0406-49.html',
+        category: '開発プロセス・手法',
+        question: 'XP（eXtreme Programming）において，プラクティスとして提唱されているものはどれか。',
+        choices: ['インスペクション', '構造化設計', 'ペアプログラミング', 'ユースケースの活用'],
+        answerIndex: 2,
+        explanation: 'ペアプログラミングは、2人1組で1台のPCを使いながらコードの記述とレビューを同時に行うXPの代表的なプラクティスです。'
+      },
+      {
+        id: 'FE-58',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和2年1月修了 問47（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'ソフトウェアライフサイクルプロセスにおいてソフトウェア実装プロセスを構成するプロセスのうち，次のタスクを実施するものはどれか。',
+        tableHtml: `
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 space-y-1">
+            <div class="font-semibold text-slate-800">〔タスク〕</div>
+            <p>・ソフトウェア品目の外部インタフェース，及びソフトウェアコンポーネント間のインタフェースについて最上位レベルの設計を行う。</p>
+            <p>・データベースについて最上位レベルの設計を行う。</p>
+            <p>・ソフトウェア結合のために暫定的なテスト要求事項及びスケジュールを定義する。</p>
+          </div>
+        `,
+        choices: [
+          'ソフトウェア結合プロセス',
+          'ソフトウェア構築プロセス',
+          'ソフトウェア詳細設計プロセス',
+          'ソフトウェア方式設計プロセス'
+        ],
+        answerIndex: 3,
+        explanation: '外部インタフェースやコンポーネント間インタフェース・DBの「最上位レベルの設計」を行うのはソフトウェア方式設計プロセスです。'
+      },
+      {
+        id: 'FE-59',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 令和1年12月修了 問49（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'CMMIの説明はどれか。',
+        choices: [
+          'ソフトウェア開発組織及びプロジェクトのプロセスの成熟度を評価するためのモデルである。',
+          'ソフトウェア開発のプロセスモデルの一種である。',
+          'ソフトウェアを中心としたシステム開発及び取引のための共通フレームのことである。',
+          'プロジェクトの成熟度に応じてソフトウェア開発の手順を定義したモデルである。'
+        ],
+        answerIndex: 0,
+        explanation: 'CMMI（Capability Maturity Model Integration）は、ソフトウェア開発組織やプロジェクトのプロセスの成熟度を5段階のレベルで評価・改善するためのモデルです。'
+      },
+      {
+        id: 'FE-60',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成27年秋期 問50（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: '共通フレームのプロセスのうち，成果物が利用者の視点から意図された正しいものになっているかどうかを確認するプロセスはどれか。',
+        choices: ['監査プロセス', '検証プロセス', '使用性向上プロセス', '妥当性確認プロセス'],
+        answerIndex: 3,
+        explanation: '妥当性確認（Validation）は、成果物が利用者の視点から意図された目的に合致しているかを確認するプロセスです。検証（Verification）は仕様書通りに作られているかを確認するプロセスです。'
+      },
+      {
+        id: 'FE-61',
+        exam: 'FE',
+        examName: '基本情報技術者試験',
+        sourceLabel: '基本情報技術者試験 平成21年春期 問45（IPA）',
+        sourceUrl: 'https://e-words.jp/p/e-fe-past-t-04-13-01.html',
+        category: '開発プロセス・手法',
+        question: 'システム開発におけるウォータフォールモデルの説明はどれか。',
+        choices: [
+          '一度の開発ですべてを作るのではなく，基本的なシステムアーキテクチャの上に機能の優先度に応じて段階的に開発する。',
+          '開発工程を設計，実装，テストなどに分け，前の工程が完了してから，その成果物を使って次の工程を行う。',
+          '試作品を作り，利用者の要求をフィードバックして開発を進める。',
+          '複雑なソフトウェアを全部最初から作成しようとするのではなく，簡単な部分から分析，設計，実装，テストを繰り返し行い，徐々に拡大していく。'
+        ],
+        answerIndex: 1,
+        explanation: 'ウォータフォールモデルは、要件定義・設計・実装・テストなどの工程を順番に、前の工程が完了してから次の工程へ進む開発モデルです。'
+      },
+
+      {"id": "FE-62", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和8年7月修了 問39（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "開発プロセス・手法", "question": "スクラムを適用した開発における，プロダクトバックログの扱い方のうち，適切なものはどれか。", "choices": ["構築の初期段階に要求を全て洗い出し，最終的なプロダクトバックログを完成させる。", "複数のスクラムチームで一つのプロダクトを開発する場合は，チームごとにプロダクトバックログを作成する。", "プロダクトの改善要件を優先順位付けし，プロダクトバックログとして一覧化する。", "プロダクトバックログには，プロダクトゴールを含めない。"], "answerIndex": 2, "explanation": "プロダクトバックログは、プロダクトに必要な機能や改善要件を優先順位付けして一覧化したもので、開発期間中も継続的に更新されます。1つのプロダクトに対して1つだけ作成し、プロダクトゴールも含まれます。"},
+      {"id": "FE-63", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和7年1月修了 問35（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "（私の父：公務員）が “私の父は公務員である” というインスタンスとクラスの関係を表すとき，同じ関係となるものはどれか。", "choices": ["（俸給生活者：公務員）", "（日本：国）", "（私の父：私の母）", "（私の部屋：私の家）"], "answerIndex": 1, "explanation": "「日本は国である」のように、左側が右側（クラス）に属する具体的な1つの実体（インスタンス）である関係が一致します。アは汎化-特化、エは全体-部分（集約）の関係です。"},
+      {"id": "FE-64", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成31年春期 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "UMLにおける振る舞い図の説明のうち，アクティビティ図のものはどれか。", "choices": ["ある振る舞いから次の振る舞いへの制御の流れを表現する。", "オブジェクト間の相互作用を時系列で表現する。", "システムが外部に提供する機能と，それを利用する者や外部システムとの関係を表現する。", "一つのオブジェクトの状態がイベントの発生や時間の経過とともにどのように変化するかを表現する。"], "answerIndex": 0, "explanation": "アクティビティ図は処理や業務の制御の流れを表現する図です。イはシーケンス図、ウはユースケース図、エはステートマシン図の説明です。"},
+      {"id": "FE-65", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成30年秋期 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "UML 2.0のシーケンス図とコミュニケーション図のどちらにも表現されるものはどれか。", "choices": ["イベントとオブジェクトの状態", "オブジェクトがある状態にとどまる最短時間及び最長時間", "オブジェクトがメッセージを処理している期間", "オブジェクト間で送受信されるメッセージ"], "answerIndex": 3, "explanation": "シーケンス図とコミュニケーション図はどちらもオブジェクト間の相互作用を表す図であり、オブジェクト間で送受信されるメッセージが共通して表現されます。"},
+      {"id": "FE-66", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成25年秋期 問65（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "非機能要件定義を説明したものはどれか。", "choices": ["業務要件のうち，システムで実現が難しく，手作業となる業務機能を明確化する。", "業務要件の実現に必要な，品質要件，技術要件，運用要件などを明確化する。", "業務要件を確定させるために，現行システムで不足している機能を明確化する。", "業務要件を実現するために，新たに導入するパッケージの適合性を明確化する。"], "answerIndex": 1, "explanation": "非機能要件定義では、業務要件を実現するために必要な性能・信頼性・セキュリティなどの品質要件や、技術要件・運用要件などを明確化します。"},
+      {"id": "FE-67", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成24年12月修了 問65（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "要件定義プロセスで実施すべきものはどれか。", "choices": ["新しい業務の手順やルール，制約条件を明確にし，利害関係者間で合意する。", "新システムによる業務運用の投資効果及び業務効果の実績を評価する。", "法規制，経済状況などの事業環境を分析し，事業目標や業務目標を作成する。", "要求事項を満たしているか，ソフトウェア及びデータベースのテストを実施する。"], "answerIndex": 0, "explanation": "要件定義プロセスでは、新しい業務の手順・ルール・制約条件やシステム要件を明確にし、利害関係者（ステークホルダ）間で合意形成を行います。"},
+      {"id": "FE-68", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成22年7月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "DFDの説明はどれか。", "choices": ["業務などの処理手順を流れ図記号を用いて視覚的に表現したもの", "システムの状態がどのように推移していくかを視覚的に表現したもの", "実体及び実体間の関連という概念を用いてデータの構造を視覚的に表現したもの", "適用業務をデータの流れに注目して視覚的に表現したもの"], "answerIndex": 3, "explanation": "DFD（Data Flow Diagram）は、適用業務におけるデータの流れ（データフロー）と処理（プロセス）に注目して視覚的に表現する図です。"},
+      {"id": "FE-69", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和6年1月修了 問35（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向の特徴はどれか。", "choices": ["オブジェクト指向では，抽象化の対象となるオブジェクトに対する操作をあらかじめ指定しなければならない。", "カプセル化によって，オブジェクト間の相互依存性を高めることができる。", "クラスの変更を行う場合には，そのクラスの上位にあるすべてのクラスの変更が必要となる。", "継承という概念によって，モデルの拡張や変更の際に変更箇所を局所化できる。"], "answerIndex": 3, "explanation": "オブジェクト指向では、継承によって共通部分と差分を分離できるため、モデルの拡張や変更の際に変更箇所を局所化できます。"},
+      {"id": "FE-70", "tags": ["calc"], "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和4年12月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "売上ファイルのレコードの項目の一つに処理区分があり，この処理区分に応じた処理をしたい。全売上データに対する各処理区分の出現比率はあらかじめ分かっている。処理区分を判定するための比較回数に関する記述のうち，適切なものはどれか。", "choices": ["出現比率が中間の処理区分のものを先に判定すると，全体の比較回数が少なくなる。", "出現比率が最も大きい処理区分から先に判定すると，全体の比較回数が少なくなる。", "出現比率が最も小さい処理区分から先に判定すると，全体の比較回数が少なくなる。", "どのような順番でも全体の比較回数は同じである。"], "answerIndex": 1, "explanation": "出現比率が最も大きい処理区分から順に判定することで、大多数のデータが1〜2回の比較で済み、全体の平均比較回数が最小になります。"},
+      {"id": "FE-71", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和3年12月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向言語のクラスに関する記述のうち，適切なものはどれか。", "choices": ["インスタンス変数には共有データが保存されているので，クラス全体で使用できる。", "オブジェクトに共通する性質を定義したものがクラスであり，クラスを集めたものがクラスライブラリである。", "オブジェクトはクラスによって定義され，クラスにはメソッドと呼ばれる共有データが保存されている。", "スーパクラスはサブクラスから独立して定義し，サブクラスの性質を継承する。"], "answerIndex": 1, "explanation": "クラスはオブジェクトに共通する性質（属性と操作）を定義した設計図であり、再利用しやすいクラス群をまとめたものがクラスライブラリです。"},
+      {"id": "FE-72", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和1年6月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向分析を用いてモデリングしたとき，クラスとオブジェクトの関係になる組みはどれか。", "choices": ["公園，ぶらんこ", "公園，代々木公園", "鉄棒，ぶらんこ", "中之島公園，代々木公園"], "answerIndex": 1, "explanation": "「公園」という抽象的な集合（クラス）に対する具体的な実体（オブジェクト／インスタンス）が「代々木公園」です。"},
+      {"id": "FE-73", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和1年6月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "開発プロセスにおいて，ソフトウェア方式設計で行うべき作業はどれか。", "choices": ["顧客に意見を求めて仕様を決定する。", "ソフトウェア品目に対する要件を，最上位レベルの構造を表現する方式であって，かつ，ソフトウェアコンポーネントを識別する方式に変換する。", "プログラムを，コード化した1行の処理まで明確になるように詳細化する。", "要求内容を図表などの形式でまとめ，段階的に詳細化して分析する。"], "answerIndex": 1, "explanation": "ソフトウェア方式設計では、要件を基に最上位レベルの構造を決定し、ソフトウェアコンポーネントを識別してインタフェース等を設計します。"},
+      {"id": "FE-74", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成30年12月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "品質管理・レビュー", "question": "設計上の誤りを早期に発見することを目的として，作成者と複数の関係者が設計書をレビューする方法はどれか。", "choices": ["ウォークスルー", "机上デバッグ", "トップダウンテスト", "並行シミュレーション"], "answerIndex": 0, "explanation": "ウォークスルーは、設計上の誤りを早期に発見するために作成者と複数の関係者が参加して設計書等を確認・レビューする手法です。"},
+      {"id": "FE-75", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成29年春期 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向の基本概念の組合せとして，適切なものはどれか。", "choices": ["仮想化，構造化，投影，クラス", "具体化，構造化，連続，クラス", "正規化，カプセル化，分割，クラス", "抽象化，カプセル化，継承，クラス"], "answerIndex": 3, "explanation": "オブジェクト指向の基本概念には、抽象化、カプセル化、継承、クラス、ポリモーフィズム（多相性）などがあります。投影や正規化は関係データベースの用語です。"},
+      {"id": "FE-76", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成28年7月修了 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "ソフトウェアのモジュール設計において，信頼性，保守性を向上させるためのアプローチとして，望ましいものはどれか。", "choices": ["モジュール強度を強く，結合度を強くする。", "モジュール強度を強く，結合度を弱くする。", "モジュール強度を弱く，結合度を強くする。", "モジュール強度を弱く，結合度を弱くする。"], "answerIndex": 1, "explanation": "モジュールの独立性を高めて信頼性・保守性を向上させるには、モジュール内のまとまり（モジュール強度）を強くし、モジュール間の依存（結合度）を弱くするのが望ましい設計です。"},
+      {"id": "FE-77", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成26年12月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "ソフトウェアの分析・設計技法の特徴のうち，データ中心分析・設計技法の特徴として，最も適切なものはどれか。", "choices": ["機能の詳細化の過程で，モジュールの独立性が高くなるようにプログラムを分割していく。", "システムの開発後の仕様変更は，データ構造や手続を局所的に変更したり追加したりすることによって，比較的容易に実現できる。", "対象業務領域のモデル化に当たって，情報資源のデータ構造に着目する。", "プログラムが最も効率よくアクセスできるようにデータ構造を設計する。"], "answerIndex": 2, "explanation": "データ中心分析・設計技法（DOA）は、業務のプロセスよりも変化しにくい「情報資源のデータ構造」に着目してモデル化・設計を行う技法です。"},
+      {"id": "FE-78", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成26年秋期 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "多相性を実現するときに，特有のものはどれか。", "choices": ["オーバライド", "カプセル化", "多重継承", "メッセージパッシング"], "answerIndex": 0, "explanation": "スーパークラスで定義されたメソッドをサブクラスで再定義する「オーバライド」によって、同一メッセージに対してクラスごとに異なる動作（多相性）を実現できます。"},
+      {"id": "FE-79", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成25年秋期 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向開発において，オブジェクトのもつ振る舞いを記述したものを何というか。", "choices": ["インスタンス", "クラス", "属性", "メソッド"], "answerIndex": 3, "explanation": "オブジェクトが持つデータ（状態）を「属性」、オブジェクトが持つ振る舞い（操作・手続き）を「メソッド」と呼びます。"},
+      {"id": "FE-80", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成25年6月修了 問50（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "品質管理・レビュー", "question": "ソフトウェア開発における仕様のレビューに関する記述として，適切なものはどれか。", "choices": ["外部仕様と内部仕様とは，独立した関係が望ましく，相互依存するほどレビューによる不良発見が難しくなる。", "外部仕様のレビューでは，ユーザ要件や実現可能性を確認し，内部仕様のレビューでは，外部仕様との不整合や内部仕様書内の矛盾を発見する。", "ソフトウェアのエラー数は，外部仕様のレビューによって発見されたエラー数と，内部仕様のレビューによって発見されたエラー数の和である。", "内部仕様のレビューは，プログラムの制御構造，モジュール間の制御構造，帳票・画面の様式について実施する。"], "answerIndex": 1, "explanation": "外部仕様のレビューではユーザ要件との整合性や実現可能性を確認し、内部仕様のレビューでは外部仕様との不整合や内部仕様書内の矛盾を検証します。"},
+      {"id": "FE-81", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成24年春期 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向プログラミングの特徴はどれか。", "choices": ["オブジェクトが相互にメッセージを送ることによって，協調して動作し，プログラム全体の機能を実現する。", "オブジェクトの外部からオブジェクトの内部のデータを直接変更できるので，自由度が高い。", "下位クラスは上位クラスの機能や性質を引き継ぐので，下位クラスに必要な性質は全て上位クラスに含まれる。", "個々のオブジェクトが使用するデータ（属性）は，あらかじめデータ辞書に登録しておく。"], "answerIndex": 0, "explanation": "オブジェクト指向プログラミングでは、独立したオブジェクト同士がメッセージを送受信（メッセージパッシング）して協調動作することでシステム全体の機能を実現します。"},
+      {"id": "FE-82", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成23年12月修了 問27（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "アプリケーションが表示するエラーメッセージを設計するときの留意事項として，適切なものはどれか。", "choices": ["エラーへの対処方法は省略し，エラー内容，事実だけを表示すべきである。", "システム開発者がエラーの原因を究明するために必要な情報だけを表示すべきである。", "短いほど良いので，略号やエラーコードをそのまま使用して表示すべきである。", "利用者が何をすべきかを，簡明かつ正確に表示すべきである。"], "answerIndex": 3, "explanation": "エラーメッセージは、利用者が状況を正しく理解し、次に何をすべきか（対処方法）を簡明かつ正確に表示することが重要です。"},
+      {"id": "FE-83", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成21年12月修了 問51（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "システム開発におけるテストでは，小さな単位から大きな単位へ，テストを積み上げていく方法が採られることが多い。このとき，テストの適切な実施順序はどれか。", "choices": ["システムテスト→結合テスト→単体テスト", "システムテスト→単体テスト→結合テスト", "単体テスト→結合テスト→システムテスト", "単体テスト→システムテスト→結合テスト"], "answerIndex": 2, "explanation": "通常の開発では、まず最小単位の「単体テスト」、次にモジュールを組み合わせる「結合テスト」、最後にシステム全体を確認する「システムテスト」の順に実施します。"},
+      {"id": "FE-84", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和3年7月修了 問49（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "XP（Extreme Programming）のプラクティスの説明のうち，適切なものはどれか。", "choices": ["顧客は単体テストの仕様に責任をもつ。", "コードの結合とテストを継続的に繰り返す。", "コードを作成して結合できることを確認した後，テストケースを作成する。", "テストを通過したコードは，次のイテレーションまでリファクタリングしない。"], "answerIndex": 1, "explanation": "継続的インテグレーション（CI）として、コードの結合と自動テストを短い間隔で継続的に繰り返すことがXPのプラクティスに含まれます。"},
+
+      {"id": "FE-85", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和8年7月修了 問37（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-R0807-37.html", "category": "テスト技法", "tags": ["figure"], "question": "図はプログラムの流れ図の一部である。判定条件網羅（分岐網羅）によるテストの説明はどれか。", "figureHtml": "<div class=\"mt-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex justify-center\">\n      <svg viewBox=\"0 0 360 220\" class=\"w-full max-w-sm h-auto\" role=\"img\" aria-label=\"条件式1又は条件式2の分岐を含む流れ図\">\n        <defs><marker id=\"arr85\" markerWidth=\"8\" markerHeight=\"6\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0, 8 3, 0 6\" fill=\"#334155\"/></marker></defs>\n        <line x1=\"140\" y1=\"10\" x2=\"140\" y2=\"38\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr85)\"/>\n        <polygon points=\"140,40 245,80 140,120 35,80\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"140\" y=\"76\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0f172a\" font-weight=\"600\">条件式1 又は</text>\n        <text x=\"140\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0f172a\" font-weight=\"600\">条件式2</text>\n        <line x1=\"140\" y1=\"120\" x2=\"140\" y2=\"152\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr85)\"/>\n        <text x=\"152\" y=\"140\" font-size=\"11\" fill=\"#059669\" font-weight=\"700\">Yes（真）</text>\n        <rect x=\"85\" y=\"154\" width=\"110\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"140\" y=\"175\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0f172a\">処理 A</text>\n        <line x1=\"245\" y1=\"80\" x2=\"295\" y2=\"80\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <line x1=\"295\" y1=\"80\" x2=\"295\" y2=\"152\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr85)\"/>\n        <text x=\"270\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" fill=\"#e11d48\" font-weight=\"700\">No（偽）</text>\n        <rect x=\"240\" y=\"154\" width=\"110\" height=\"34\" rx=\"4\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"295\" y=\"175\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0f172a\">処理 B</text>\n        <line x1=\"140\" y1=\"188\" x2=\"140\" y2=\"210\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <line x1=\"295\" y1=\"188\" x2=\"295\" y2=\"205\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <line x1=\"295\" y1=\"205\" x2=\"140\" y2=\"205\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n      </svg>\n    </div>", "choices": ["全ての分岐を1回以上通過させる。", "全ての命令文を1回以上実行させる。", "判断における全ての条件式がそれぞれ真になる場合と偽になる場合とを1回以上判定させ，かつ，判断における全ての分岐を1回以上通過させる。", "判断における全ての条件式がそれぞれ真になる場合と偽になる場合とを1回以上判定させる。"], "answerIndex": 0, "explanation": "判定条件網羅（分岐網羅・C1）は、判断（分岐）の結果が真になる分岐と偽になる分岐のすべてをそれぞれ1回以上通過させる網羅基準です。イは命令網羅、ウは判定条件／条件網羅、エは条件網羅の説明です。"},
+      {"id": "FE-86", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和4年6月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-R0406-47.html", "category": "テスト技法", "tags": ["figure"], "question": "プログラム中の図の部分を判定条件網羅（分岐網羅）でテストするときのテストケースとして，適切なものはどれか。", "figureHtml": "<div class=\"mt-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex justify-center\">\n      <svg viewBox=\"0 0 340 190\" class=\"w-full max-w-xs h-auto\" role=\"img\" aria-label=\"A OR B の分岐を含む流れ図\">\n        <defs><marker id=\"arr86\" markerWidth=\"8\" markerHeight=\"6\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0, 8 3, 0 6\" fill=\"#334155\"/></marker></defs>\n        <line x1=\"130\" y1=\"8\" x2=\"130\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr86)\"/>\n        <polygon points=\"130,36 215,72 130,108 45,72\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"130\" y=\"76\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\" font-weight=\"700\">A OR B</text>\n        <line x1=\"130\" y1=\"108\" x2=\"130\" y2=\"145\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr86)\"/>\n        <text x=\"142\" y=\"130\" font-size=\"11\" fill=\"#059669\" font-weight=\"700\">真</text>\n        <rect x=\"85\" y=\"147\" width=\"90\" height=\"28\" rx=\"4\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"130\" y=\"165\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">真の処理</text>\n        <line x1=\"215\" y1=\"72\" x2=\"275\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <line x1=\"275\" y1=\"72\" x2=\"275\" y2=\"145\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr86)\"/>\n        <text x=\"245\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#e11d48\" font-weight=\"700\">偽</text>\n        <rect x=\"230\" y=\"147\" width=\"90\" height=\"28\" rx=\"4\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"275\" y=\"165\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">偽の処理</text>\n      </svg>\n    </div>", "choices": ["（A, B）＝（偽, 真）", "（A, B）＝（偽, 真），（真, 偽）", "（A, B）＝（偽, 偽），（真, 真）", "（A, B）＝（偽, 真），（真, 偽），（真, 真）"], "answerIndex": 2, "explanation": "判定条件網羅では「A OR B」の結果が真と偽の両方になるテストケースが必要です。A OR B が偽になるのは（偽, 偽）のときだけなので、真になる（真, 真）と組にしたウが正解です。"},
+      {"id": "FE-87", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和5年1月修了 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-R0501-48.html", "category": "品質管理・レビュー", "tags": ["figure"], "question": "図に示すテスト工程品質管理図の解釈と今後の対応のうち，適切なものはどれか。", "figureHtml": "<div class=\"mt-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex justify-center\">\n      <svg viewBox=\"0 0 400 220\" class=\"w-full max-w-md h-auto\" role=\"img\" aria-label=\"テスト工程品質管理図（未消化テスト項目数・累積誤り検出数の予測と実績）\">\n        <rect x=\"0\" y=\"0\" width=\"400\" height=\"220\" fill=\"#ffffff\" rx=\"8\"/>\n        <line x1=\"55\" y1=\"20\" x2=\"55\" y2=\"185\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"185\" x2=\"365\" y2=\"185\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n        <line x1=\"210\" y1=\"25\" x2=\"210\" y2=\"185\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n        <text x=\"210\" y=\"202\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\" font-weight=\"600\">現時点</text>\n        <text x=\"355\" y=\"202\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">日数 →</text>\n        <path d=\"M 55 40 Q 210 110 350 182\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 55 40 Q 130 62 210 92\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n        <text x=\"65\" y=\"34\" font-size=\"10\" fill=\"#0284c7\" font-weight=\"700\">未消化テスト項目数（実線:実績 / 点線:予測）</text>\n        <path d=\"M 55 185 C 140 175, 220 130, 350 118\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 55 185 Q 135 140 210 72\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2.5\"/>\n        <text x=\"220\" y=\"70\" font-size=\"10\" fill=\"#e11d48\" font-weight=\"700\">累積誤り検出数（実績：予測より急増）</text>\n        <text x=\"220\" y=\"138\" font-size=\"10\" fill=\"#be123c\">累積誤り検出数（予測）</text>\n      </svg>\n    </div>", "choices": ["作り込み品質が悪いと判断できるので，誤り多発箇所の重点対策が必要である。前工程の品質状況を見直し，必要であれば前工程をやり直す。", "テスト項目の消化が遅く，今のうちにテスト環境の不備や開発要員の不足について，対策を検討しておくべきである。品質については，予測した以上に誤りを検出しており，問題はない。", "テスト項目の消化が速く，予測した以上に誤りの検出が進んでいる。テストの前半でもあるので，このままテストを継続して様子を見るのがよい。", "テスト項目の消化度合いに比べて誤りの検出が進んでおり，テストが効率的に進行中である。現時点で注意することはないが，未解決な誤りを長期間抱え込まないように，誤りへの対処の進捗管理が必要である。"], "answerIndex": 0, "explanation": "累積誤り検出数の実績が予測を大きく上回っていることから、前工程（設計・実装）での作り込み品質が悪いと判断できます。誤り多発箇所への重点対策や前工程の見直し・やり直しが必要です。"},
+      {"id": "FE-88", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和1年12月修了 問6（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-R0112-6.html", "category": "要件定義・モデリング", "tags": ["figure"], "question": "入力記号，出力記号の集合が {0，1} であり，状態遷移図で示されるオートマトンがある。0011001110 を入力記号とした場合の出力記号はどれか。ここで，入力記号は左から順に読み込まれるものとする。また，S1は初期状態を表し，遷移の矢印のラベルは，入力/出力を表している。", "figureHtml": "<div class=\"mt-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex justify-center\">\n      <svg viewBox=\"0 0 420 155\" class=\"w-full max-w-md h-auto\" role=\"img\" aria-label=\"S1・S2・S3の状態遷移図\">\n        <defs><marker id=\"arr88\" markerWidth=\"8\" markerHeight=\"6\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0 0, 8 3, 0 6\" fill=\"#334155\"/></marker></defs>\n        <line x1=\"15\" y1=\"90\" x2=\"52\" y2=\"90\" stroke=\"#334155\" stroke-width=\"1.8\" marker-end=\"url(#arr88)\"/>\n        <circle cx=\"80\" cy=\"90\" r=\"24\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <text x=\"80\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">S1</text>\n        <circle cx=\"210\" cy=\"90\" r=\"24\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <text x=\"210\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">S2</text>\n        <circle cx=\"340\" cy=\"90\" r=\"24\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <text x=\"340\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">S3</text>\n        <path d=\"M 70 68 C 55 25, 105 25, 90 68\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arr88)\"/>\n        <text x=\"80\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0f172a\">0/0</text>\n        <path d=\"M 104 82 Q 145 65 186 82\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arr88)\"/>\n        <text x=\"145\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0f172a\">1/0</text>\n        <path d=\"M 186 98 Q 145 115 104 98\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arr88)\"/>\n        <text x=\"145\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0f172a\">0/0</text>\n        <line x1=\"234\" y1=\"90\" x2=\"313\" y2=\"90\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arr88)\"/>\n        <text x=\"274\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0f172a\">1/1</text>\n        <path d=\"M 326 111 Q 210 165 94 111\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arr88)\"/>\n        <text x=\"210\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0f172a\">0/0</text>\n        <path d=\"M 330 68 C 315 25, 365 25, 350 68\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#arr88)\"/>\n        <text x=\"340\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#0f172a\">1/1</text>\n      </svg>\n    </div>", "choices": ["0001000110", "0001001110", "0010001000", "0011111110"], "answerIndex": 0, "explanation": "どの状態でも0を入力すると0を出力してS1に戻り、1が2個以上連続すると2個目以降の1に対して1を出力します。入力 0011001110 を順にたどると、出力は 0001000110 となります。"},
+      {"id": "FE-89", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和4年12月修了 問54（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-R0412-54.html", "category": "開発プロセス・手法", "tags": ["calc"], "question": "あるソフトウェアにおいて，機能の個数と機能の複雑度に対する重み付け係数は表のとおりである。このソフトウェアのファンクションポイント値は幾らか。ここで，ソフトウェアの全体的な複雑さの補正係数は0.75とする。", "tableHtml": "<div class=\"mt-3 overflow-x-auto\">\n      <table class=\"w-full text-xs border-collapse border border-slate-200 rounded-lg overflow-hidden\">\n        <thead class=\"bg-slate-100 text-slate-700\">\n          <tr>\n            <th class=\"border border-slate-200 px-2.5 py-1.5 text-left\">ユーザファンクションタイプ</th>\n            <th class=\"border border-slate-200 px-2.5 py-1.5 text-right\">個数</th>\n            <th class=\"border border-slate-200 px-2.5 py-1.5 text-right\">重み付け係数</th>\n          </tr>\n        </thead>\n        <tbody class=\"bg-white\">\n          <tr><td class=\"border border-slate-200 px-2.5 py-1.5\">外部入力</td><td class=\"border border-slate-200 px-2.5 py-1.5 text-right\">1</td><td class=\"border border-slate-200 px-2.5 py-1.5 text-right\">4</td></tr>\n          <tr><td class=\"border border-slate-200 px-2.5 py-1.5\">外部出力</td><td class=\"border border-slate-200 px-2.5 py-1.5 text-right\">2</td><td class=\"border border-slate-200 px-2.5 py-1.5 text-right\">5</td></tr>\n          <tr><td class=\"border border-slate-200 px-2.5 py-1.5\">内部論理ファイル</td><td class=\"border border-slate-200 px-2.5 py-1.5 text-right\">1</td><td class=\"border border-slate-200 px-2.5 py-1.5 text-right\">10</td></tr>\n        </tbody>\n      </table>\n    </div>", "choices": ["18", "24", "30", "32"], "answerIndex": 0, "explanation": "未調整ファンクションポイントは (1×4) + (2×5) + (1×10) = 4 + 10 + 10 = 24 です。これに全体的な複雑さの補正係数 0.75 を掛けると、24 × 0.75 = 18 となります。"},
+      {"id": "FE-90", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和2年6月修了 問54（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-R0206-54.html", "category": "開発プロセス・手法", "tags": ["calc"], "question": "ある新規システムの機能規模を見積もったところ，500FP（ファンクションポイント）であった。このシステムを構築するプロジェクトには，開発工数のほかに，システム導入と開発者教育の工数が，合計で10人月必要である。また，プロジェクト管理に，開発と導入・教育を合わせた工数の10%を要する。このプロジェクトに要する全工数は何人月か。ここで，開発の生産性は1人月当たり10FPとする。", "choices": ["51", "60", "65", "66"], "answerIndex": 3, "explanation": "開発工数は 500FP ÷ 10FP/人月 = 50人月。導入・教育工数を加えると 50 + 10 = 60人月。プロジェクト管理工数はその10%（6人月）なので、全工数は 60 + 6 = 66人月となります。"},
+
+      {"id": "FE-91", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成28年12月修了 問50（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "tags": ["calc"], "question": "プロトタイプを反復して作成するプログラム開発で，必要な機能100個のうち初期プロトタイプで20個を実装した。1回の反復ごとに，残っている未実装機能の半分を追加実装していくとき，実装済み機能が90個以上になるのは，初期プロトタイプを含めて何回目の作成時か。", "choices": ["2回目", "3回目", "4回目", "5回目"], "answerIndex": 2, "explanation": "1回目（初期）：20個（残り80個）。2回目：20 + 40 = 60個（残り40個）。3回目：60 + 20 = 80個（残り20個）。4回目：80 + 10 = 90個となり、90個以上に達するのは4回目です。"},
+      {"id": "FE-92", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成24年7月修了 問64（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "要件定義で作成するモデルのうち，業務のあるべき姿を表す論理モデルに該当するものはどれか。", "choices": ["開発対象システムのソフトウェア構成図", "業務の現状分析を踏まえた新業務フロー図", "現行システムのハードウェア構成図", "プログラムのモジュール構造図"], "answerIndex": 1, "explanation": "業務のあるべき姿（To-Beモデル）を表す論理モデルは、現状分析（As-Is）を踏まえて策定する新業務フロー図などが該当します。"},
+      {"id": "FE-93", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成22年12月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "システム開発の最初の工程である要件定義で行う作業として，最も適切なものはどれか。", "choices": ["システムを構成する各プログラムのモジュール分割を行う。", "システムに求められる機能や性能，制約条件などを明確にし，合意する。", "データベースの物理的な格納構造や索引を設計する。", "プログラムの単体テストのテストケースを作成する。"], "answerIndex": 1, "explanation": "要件定義工程では、利用者や関係者の要望からシステムに求められる機能要件・非機能要件・制約条件を明確化し、合意形成を行います。"},
+      {"id": "FE-94", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成25年7月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-01.html", "category": "要件定義・モデリング", "question": "UML 2.0において，システムやオブジェクトの動的な振る舞いを表現する図はどれか。", "choices": ["オブジェクト図", "クラス図", "シーケンス図", "パッケージ図"], "answerIndex": 2, "explanation": "シーケンス図は時間の経過に沿ったオブジェクト間の相互作用（動的な振る舞い）を表します。他の3つは静的な構造を表す構造図です。"},
+      {"id": "FE-95", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和4年12月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向において，データ（属性）とそれを操作する手続き（メソッド）を一つの構造にまとめ，外部から直接参照できないようにする仕組みはどれか。", "choices": ["カプセル化", "継承", "多相性", "抽象化"], "answerIndex": 0, "explanation": "属性と振る舞いを1つのオブジェクトにまとめ、内部の実装詳細を隠蔽する仕組みをカプセル化といいます。"},
+      {"id": "FE-96", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和3年1月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "モジュール分割の良否を評価する観点のうち，モジュール間の結合度が最も弱くなるものはどれか。", "choices": ["共通域に置かれたデータ構造を複数のモジュールが参照する。", "単なるデータ項目だけを引数としてモジュール間で受け渡す。", "他のモジュールの内部処理を制御するためのスイッチを引数で渡す。", "他のモジュールの内部データを直接参照・更新する。"], "answerIndex": 1, "explanation": "必要なデータ項目だけを引数として受け渡す「データ結合」が最も結合度が弱く、モジュールの独立性が高くなります。"},
+      {"id": "FE-97", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成30年6月修了 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "モジュール間の結合度が最も低くなる（独立性が高くなる）データの受渡し方法はどれか。", "choices": ["共通領域に格納された変数を共有する。", "処理に必要なデータ項目だけをパラメタとして受け渡す。", "処理を制御するためのフラグをパラメタとして受け渡す。", "不要な項目も含むデータ構造全体をパラメタとして受け渡す。"], "answerIndex": 1, "explanation": "データ結合（必要なデータ項目だけをパラメタで渡す）が最も結合度が低く望ましい設計です。エはスタンプ結合、ウは制御結合、アは外部/共通結合です。"},
+      {"id": "FE-98", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成30年1月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクトの内部構造やデータの持ち方を知らなくても，公開されたインタフェースを通じてその機能を利用できるようにするオブジェクト指向の概念はどれか。", "choices": ["カプセル化", "継承", "汎化", "ポリモーフィズム"], "answerIndex": 0, "explanation": "内部構造を隠蔽し、公開されたメソッド（インタフェース）経由でのみ利用させる概念がカプセル化です。"},
+      {"id": "FE-99", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成29年6月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向において，データとメソッドを一つのオブジェクトにまとめ，オブジェクトの外部からデータを直接操作できないように隠蔽することを何というか。", "choices": ["インヘリタンス", "カプセル化", "ポリモーフィズム", "メッセージパッシング"], "answerIndex": 1, "explanation": "データとメソッドをまとめて外部から隠蔽することはカプセル化です。インヘリタンスは継承、ポリモーフィズムは多相性です。"},
+      {"id": "FE-100", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成28年6月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "品質管理・レビュー", "question": "ウォークスルーの進め方として，適切なものはどれか。", "choices": ["作成者が設計書やプログラムの内容を説明し，参加者が誤りや問題点を指摘する。", "モデレータが中心となり，チェックリストを用いて厳格な記録を残しながら欠陥を検出する。", "レビュー対象を事前に配布し，各レビュアが個別にコメントを記入して返却する。", "品質保証部門が最終成果物の出荷可否を判定する。"], "answerIndex": 0, "explanation": "ウォークスルーでは作成者自身が成果物を説明し、参加者とともに問題点を発見します。イはインスペクション、ウはパスアラウンドの説明です。"},
+      {"id": "FE-101", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成28年6月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "オブジェクト指向に関する記述のうち，適切なものはどれか。", "choices": ["カプセル化によって，サブクラスはスーパークラスのメソッドを再定義できなくなる。", "クラスは実体であり，インスタンスはクラスの設計図である。", "継承によって，既存のクラスの属性や操作を引き継いで新しいクラスを定義できる。", "ポリモーフィズムとは，オブジェクトの内部データを外部から隠蔽する仕組みである。"], "answerIndex": 2, "explanation": "継承（インヘリタンス）により、既存のクラス（スーパークラス）の属性や操作を引き継いで新しいクラス（サブクラス）を定義できます。"},
+      {"id": "FE-102", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成26年7月修了 問47（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "複数のモジュールから参照されるデータを共通域（グローバル領域）に移さず，必要なデータだけを引数で受け渡すように設計されたプログラムの特徴として，適切なものはどれか。", "choices": ["処理速度が常に向上し，メモリ使用量が必ず減少する。", "モジュール間の結合度が強くなり，一括修正が容易になる。", "モジュール間の独立性が高くなり，保守性や再利用性が向上する。", "プログラムのステップ数が半分以下に削減される。"], "answerIndex": 2, "explanation": "共通域を使わず引数のみでデータを受け渡す（データ結合にする）ことで、他のモジュールの影響を受けにくくなり、独立性・保守性・再利用性が向上します。"},
+      {"id": "FE-103", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成25年1月修了 問52（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "ソフトウェア開発の外部設計工程で行う作業として，適切なものはどれか。", "choices": ["データベースの物理的な格納領域の設計", "利用者の視点に立った画面や帳票の設計", "プログラム内の各モジュールの詳細な処理手順の設計", "使用する開発言語のコーディング規約の策定"], "answerIndex": 1, "explanation": "外部設計工程では、画面・帳票レイアウトや外部インタフェースなど、利用者から見える外部仕様を設計します。"},
+      {"id": "FE-104", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成24年秋期 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "要件定義・モデリング", "question": "UMLで定義されている図のうち，ある時点におけるインスタンスとインスタンス間の関係を表現するものはどれか。", "choices": ["アクティビティ図", "オブジェクト図", "ステートマシン図", "ユースケース図"], "answerIndex": 1, "explanation": "オブジェクト図は、ある時点に存在する具体的なインスタンス（オブジェクト）とそれらの間のリンク（関係）を表現するUML図です。"},
+      {"id": "FE-105", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成24年6月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "要件定義・モデリング", "question": "UMLで用いられる図式のうち，システムの静的な構造をクラスとそれらの関連によって表現するものはどれか。", "choices": ["アクティビティ図", "コラボレーション図", "クラス図", "シーケンス図"], "answerIndex": 2, "explanation": "クラス図は、システムを構成するクラスの属性・操作と、クラス間の静的な関係（関連・汎化・集約など）を表現する図です。"},
+      {"id": "FE-106", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成24年1月修了 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "ソフトウェアの再利用性を高めるためのモジュール設計に関する記述のうち，適切なものはどれか。", "choices": ["一つのモジュールにできるだけ多くの機能を詰め込む。", "汎用的な機能を独立したモジュールとして切り出し，外部とのインタフェースを明確にする。", "モジュール間のやり取りには共通域のグローバル変数を積極的に使う。", "特定の業務環境に強く依存した処理をモジュール内部に固定する。"], "answerIndex": 1, "explanation": "汎用的な機能を独立したモジュールとして切り出し、インタフェースを明確化（高凝集・疎結合）することで再利用性が高まります。"},
+      {"id": "FE-107", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成23年12月修了 問49（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "ソフトウェア設計", "question": "モジュールの結束性（モジュール強度）が最も高いものはどれか。", "choices": ["ある特定の時点（初期処理など）で実行される複数の機能をまとめたモジュール", "関連性のない複数の機能を便宜上まとめたモジュール", "単一の機能だけを実行するように構成されたモジュール", "引数で渡されたコードによって実行する機能を選択するモジュール"], "answerIndex": 2, "explanation": "単一の機能だけを実行するように構成された「機能的強度」が、モジュール強度の中で最も高く望ましいとされます。"},
+      {"id": "FE-108", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成21年12月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "要件定義・モデリング", "question": "UML 2.0の図のうち，動的な振る舞いを表現する図の組はどれか。", "choices": ["クラス図，オブジェクト図", "クラス図，コンポーネント図", "コンポーネント図，配置図", "シーケンス図，状態マシン図"], "answerIndex": 3, "explanation": "シーケンス図（時系列の相互作用）と状態マシン図（状態遷移）はいずれも動的な振る舞いを表現する図です。"},
+      {"id": "FE-109", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成21年6月修了 問44（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-02.html", "category": "要件定義・モデリング", "question": "DFD（データフロー図）の構成要素に含まれないものはどれか。", "choices": ["エンティティ間の関連", "外部（源泉・吸収）", "データストア", "データフロー"], "answerIndex": 0, "explanation": "DFDの4つの基本要素は「プロセス（処理）」「データフロー」「データストア」「外部（源泉・吸収）」です。エンティティ間の関連はE-R図の要素です。"},
+      {"id": "FE-110", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和3年6月修了 問46（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-03.html", "category": "テスト技法", "question": "ホワイトボックステストの説明として，適切なものはどれか。", "choices": ["ソフトウェアの外部仕様に基づいてテストケースを作成する。", "同値分割法や限界値分析を用いてテストデータを設計する。", "プログラムの内部構造（論理や制御の流れ）に着目してテストケースを作成する。", "プログラムの実行を行わず，ソースコードの構文チェックのみを行う。"], "answerIndex": 2, "explanation": "ホワイトボックステストは、プログラムの内部構造や処理経路に着目して網羅基準（命令網羅、分岐網羅等）に基づきテストケースを設計します。"},
+      {"id": "FE-111", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成29年1月修了 問49（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-03.html", "category": "テスト技法", "question": "プログラムの適切な箇所に，変数の値などが論理的に満たすべき条件を記述した検査コードを埋め込み，実行時にその条件が成り立つかを確認するデバッグ・テスト手法はどれか。", "choices": ["アサーションチェック", "スナップショットダンプ", "トレース", "メモリダンプ"], "answerIndex": 0, "explanation": "プログラム実行中に変数の値や状態が想定した前提条件を満たしているかを動的にチェックする手法をアサーションチェック（アサーション）といいます。"},
+      {"id": "FE-112", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和6年12月修了 問38（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "結合テストにおけるトップダウンテストに関する記述として，適切なものはどれか。", "choices": ["下位モジュールから順に結合してテストするため，上位モジュールの代わりにドライバが必要になる。", "すべてのモジュールを一度に結合してテストするため，原因の切り分けが容易である。", "上位モジュールから順に結合してテストするため，未完成の下位モジュールの代わりにスタブが必要になる。", "プログラムの内部構造を無視し，機能仕様のみに基づいてテストを行う。"], "answerIndex": 2, "explanation": "トップダウンテストは上位モジュールから順に結合するため、まだ完成していない下位モジュールの代理としてスタブを用意します。"},
+      {"id": "FE-113", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成28年春期 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "状態遷移テストに関する記述として，適切なものはどれか。", "choices": ["プログラムのすべての分岐が真偽それぞれ1回以上実行されるようにテストする。", "入力データを同じ振る舞いをするグループに分割してテストケースを作成する。", "イベントの発生によって状態がどのように変化し，出力が行われるかを検証するテストである。", "システムの処理能力の限界を超える負荷をかけて動作を確認する。"], "answerIndex": 2, "explanation": "状態遷移テストは、現在の状態と発生するイベントの組合せによって次の状態へ正しく遷移し、期待される出力が行われるかを検証するテスト技法です。"},
+      {"id": "FE-114", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成28年1月修了 問48（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "ボトムアップテストにおいて，テスト対象モジュールを呼び出す上位モジュールの代行をする仮モジュールはどれか。", "choices": ["エミュレータ", "スタブ", "シミュレータ", "ドライバ"], "answerIndex": 3, "explanation": "ボトムアップテストでテスト対象モジュールを呼び出す上位モジュールの代わりを務めるのがドライバです。"},
+      {"id": "FE-115", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成25年12月修了 問51（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "ボトムアップテストの説明として，適切なものはどれか。", "choices": ["下位のモジュールから順に結合してテストを行い，最上位のモジュールまでテストを進める。", "上位のモジュールから順に結合してテストを行い，最下位のモジュールまでテストを進める。", "すべてのモジュールを一斉に結合してシステム全体のテストを行う。", "外部仕様だけに着目してテストケースを作成する。"], "answerIndex": 0, "explanation": "ボトムアップテストは、最下位のモジュールから単体テストと結合テストを進め、順次上位モジュールを組み込んでテストする手法です。"},
+      {"id": "FE-116", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成23年12月修了 問51（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "ホワイトボックステストのテストケース設計基準のうち，判定条件に含まれる個々の条件式がそれぞれ真と偽になるように設計するものはどれか。", "choices": ["限界値分析", "原因結果グラフ", "条件網羅", "同値分割"], "answerIndex": 2, "explanation": "条件網羅は、判定条件に含まれる個々の条件式がそれぞれ真になる場合と偽になる場合を少なくとも1回以上実行するようにテストケースを設計します。"},
+      {"id": "FE-117", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成22年12月修了 問49（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-12-04.html", "category": "テスト技法", "question": "ソフトウェアのテストデータを準備する方針として，適切なものはどれか。", "choices": ["正常系のデータだけでなく，異常系のデータや境界値のデータも含めて準備する。", "処理時間が短くなるように，すべて正常に処理されるデータだけを準備する。", "プログラムの作成者が自分の意図どおりに動くデータだけを準備する。", "本番稼働後のトラブルを防ぐため，本番データそのものを無加工で常に使用する。"], "answerIndex": 0, "explanation": "バグを効果的に検出するには、正常系データだけでなくエラー処理を確認する異常系データや、バグが潜みやすい境界値データを含めて準備することが重要です。"},
+      {"id": "FE-118", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和8年1月修了 問40（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "ソフトウェア開発におけるリファクタリングの説明として，適切なものはどれか。", "choices": ["外部から見た振る舞いを変えずに，ソフトウェアの内部構造を改善すること", "既存のソフトウェアを解析して仕様書を作成し直すこと", "テストを先に書いてからプロダクトコードを実装すること", "ハードウェアの老朽化に合わせてシステム全体を刷新すること"], "answerIndex": 0, "explanation": "リファクタリングは、外部から見た動作（振る舞い）を変えずに、内部構造を整理して可読性や保守性を高める改善活動です。"},
+      {"id": "FE-119", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和7年12月修了 問40（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "アジャイル開発のプラクティスの一つであるペアプログラミングの説明として，適切なものはどれか。", "choices": ["開発者と利用者がペアになって要件定義書を作成する。", "テスト担当者と開発者が別々の部屋で同じプログラムを開発する。", "プログラムの設計とテストを交互に1人で繰り返す。", "2人の開発者が1台のコンピュータを使って，役割を交代しながらプログラミングを行う。"], "answerIndex": 3, "explanation": "ペアプログラミングでは、2人の開発者が1台のPCを使い、コードを書くドライバーと確認・助言を行うナビゲータの役割を交代しながら開発します。"},
+      {"id": "FE-120", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和7年公開問題 問13（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "スクラムにおいて，プロダクトバックログアイテムの順序（優先順位）を決定する責任をもつ役割はどれか。", "choices": ["開発者", "スクラムマスタ", "ステークホルダ", "プロダクトオーナ"], "answerIndex": 3, "explanation": "プロダクトの価値を最大化する責任を持つプロダクトオーナが、プロダクトバックログアイテムの作成と順序付け（優先順位決定）を行います。"},
+      {"id": "FE-121", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和7年1月修了 問38（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "既存のプログラムのソースコードを解析し，UMLのクラス図などの設計情報を生成する手法はどれか。", "choices": ["アジャイル開発", "プロトタイピング", "リファクタリング", "リバースエンジニアリング"], "answerIndex": 3, "explanation": "既存のソースコードや実行形式を解析して、設計情報や仕様書を導き出す手法がリバースエンジニアリングです。"},
+      {"id": "FE-122", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和7年1月修了 問39（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "スクラムにおけるスプリントのルールとして，適切なものはどれか。", "choices": ["スプリントの期間は開発内容に応じて毎回大きく変更する。", "スプリントの途中でプロダクトゴールを達成できそうになければ期間を自動延長する。", "スプリントは一定の長さの期間（通常1か月以内）であり，前のスプリント終了後すぐに次のスプリントが始まる。", "スプリントレビューはスプリントの開始時に行う。"], "answerIndex": 2, "explanation": "スプリントは1か月以内の固定されたタイムボックスで実施され、1つのスプリントが終わるとすぐに次のスプリントが開始されます。"},
+      {"id": "FE-123", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和6年公開問題 問12（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "スクラムにおけるデイリースクラムの説明として，適切なものはどれか。", "choices": ["スプリントの最終日にステークホルダを招いて成果物を確認する会議", "スプリントの振り返りを行い，次の改善計画を立てる会議", "プロダクトオーナーが顧客と契約金額を交渉する会議", "開発者が毎日15分程度でスプリントゴールに向けた進捗を確認し，その日の計画を調整するイベント"], "answerIndex": 3, "explanation": "デイリースクラムは、開発者が毎日同じ時間・場所で15分以内で進捗を共有し、次の24時間の作業計画を調整するイベントです。"},
+      {"id": "FE-124", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和5年6月修了 問39（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "アジャイル開発において，ふりかえり（レトロスペクティブ）を行うタイミングとして，最も適切なものはどれか。", "choices": ["プロジェクトの開始前", "各イテレーション（スプリント）の終わり", "要件定義の承認直後", "システムの運用終了時のみ"], "answerIndex": 1, "explanation": "レトロスペクティブ（ふりかえり）は各イテレーション／スプリントの終わりに実施し、プロセスやチームの働き方を継続的に改善します。"},
+      {"id": "FE-125", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 令和3年12月修了 問49（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "アジャイル開発で短い期間の反復（イテレーション）を行う主な目的はどれか。", "choices": ["要求の変化やフィードバックに素早く対応し，動くソフトウェアを継続的に届けるため", "開発初期にすべての仕様を完全に固定し，一切の変更を禁止するため", "ドキュメントの作成量をウォータフォールモデルより大幅に増やすため", "結合テストやシステムテストをプロジェクトの最後に一度だけ行うため"], "answerIndex": 0, "explanation": "短いイテレーションを繰り返すことで、早期から動くソフトウェアを提供し、利用者からのフィードバックや仕様変更に柔軟・迅速に対応できます。"},
+      {"id": "FE-126", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成23年7月修了 問52（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "スパイラルモデルの特徴として，適切なものはどれか。", "choices": ["各工程を後戻りせずに順番に進める。", "試作品だけを作って仕様を確定したら，残りを一括で開発する。", "リスク分析を行いながら，設計・実装・テストのサイクルを繰り返してシステムを段階的に拡大する。", "プログラムを記述する前に必ずテストコードを作成する。"], "answerIndex": 2, "explanation": "スパイラルモデルは、リスク分析とプロトタイピングを取り入れながら、計画・設計・実装・評価のサイクルを螺旋状に繰り返す開発モデルです。"},
+      {"id": "FE-127", "exam": "FE", "examName": "基本情報技術者試験", "sourceLabel": "基本情報技術者試験 平成21年秋期 問49（IPA）", "sourceUrl": "https://e-words.jp/p/e-fe-past-t-04-13-01.html", "category": "開発プロセス・手法", "question": "ウォータフォールモデルにおける開発工程の一般的な実施順序はどれか。", "choices": ["外部設計 → 要件定義 → 内部設計 → プログラム設計 → テスト", "要件定義 → 外部設計 → 内部設計 → プログラミング → テスト", "要件定義 → 内部設計 → 外部設計 → プログラミング → テスト", "要件定義 → プログラミング → 外部設計 → 内部設計 → テスト"], "answerIndex": 1, "explanation": "ウォータフォールモデルでは「要件定義 → 外部設計 → 内部設計 → プログラミング → テスト」の順に上流から下流へ工程を進めます。"},
+
+      // ================= 応用情報技術者試験 (AP: 23問) =================
+      {
+        id: 'AP-01',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和7年秋期 午前 問47（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r07a-q47/',
+        category: '要件定義・モデリング',
+        question: 'UMLのダイアグラムのうち，インスタンス間の関係を表現するものはどれか。',
+        choices: ['アクティビティ図', 'オブジェクト図', 'コンポーネント図', 'ユースケース図'],
+        answerIndex: 1,
+        explanation: 'オブジェクト図は、ある時点においてクラスから生成された具体的なインスタンス（オブジェクト）と、それらの間の関係を表すUMLのダイアグラムです。'
+      },
+      {
+        id: 'AP-02',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和7年春期 午前 問45（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r07h-q45/',
+        category: '品質管理・レビュー',
+        question: 'デザインレビューの目的はどれか。',
+        choices: [
+          '設計工程内で，設計工程の成果物の問題点を発見する。',
+          '品質保証部門が，全成果物の出荷の可否を判定する。',
+          '品質保証部門によるプログラムのサンプリング検査によって，設計者では気付かない品質上の問題点を発見する。',
+          'プロジェクトマネジメントのプロセス上の問題点を発見する。'
+        ],
+        answerIndex: 0,
+        explanation: 'デザインレビューは、設計工程で作成した設計書や仕様書などの成果物を複数の関係者で確認し、設計上の誤りや漏れを早期に発見することを目的としています。'
+      },
+      {
+        id: 'AP-03',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和7年春期 午前 問48（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r07h-q48/',
+        category: '開発プロセス・手法',
+        question: 'XP（Extreme Programming）のプラクティスの一つであるものはどれか。',
+        choices: [
+          '構造化プログラミング',
+          'コンポーネント指向プログラミング',
+          'ビジュアルプログラミング',
+          'ペアプログラミング'
+        ],
+        answerIndex: 3,
+        explanation: 'ペアプログラミングは、2人1組でコードを書きながらリアルタイムにレビュー・知識共有を行うXPの代表的なプラクティスです。'
+      },
+      {
+        id: 'AP-04',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和7年春期 午前 問49（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r07h-q49/',
+        category: '開発プロセス・手法',
+        question: '分散システムの脆弱性を実験によって発見する手法であるカオスエンジニアリングには，五つの原則がある。この原則のうちの三つは，"定常状態における振る舞いの仮説を立てる"，"実世界の事象を多様化させる"，"継続的に実行できるよう実験を自動化する"である。あと二つの原則の組みはどれか。',
+        choices: [
+          '"開発環境で実験を行う"，"影響範囲を局所化する"',
+          '"開発環境で実験を行う"，"影響範囲を広く捉える"',
+          '"本番環境で実験を行う"，"影響範囲を局所化する"',
+          '"本番環境で実験を行う"，"影響範囲を広く捉える"'
+        ],
+        answerIndex: 2,
+        explanation: 'カオスエンジニアリングの5原則は、定常状態の仮説、実世界の事象の多様化、本番環境での実験、実験の自動化、そして影響範囲の局所化（ブラストレディウスの最小化）です。'
+      },
+      {
+        id: 'AP-05',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和6年秋期 午前 問54（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r06a-q54/',
+        category: '開発プロセス・手法',
+        question: 'プロジェクトマネジメントにおけるファストトラッキングの例として，適切なものはどれか。',
+        choices: [
+          'クリティカルパス上のアクティビティの開始が遅れたので，そのアクティビティに人的資源を追加した。',
+          'コストを削減するために，これまで承認されていた残業を禁止した。',
+          '仕様の確定が大幅に遅れたので，プロジェクトの完了予定日を延期した。',
+          '設計が終わったモジュールから順にプログラム開発を実施するようにして，スケジュールを短縮した。'
+        ],
+        answerIndex: 3,
+        explanation: 'ファストトラッキングは、本来順番に行う作業を一部並行して実施することでスケジュールを短縮する技法です。アのように資源を追加するのはクラッシングです。'
+      },
+      {
+        id: 'AP-06',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和6年春期 午前 問45（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r06h-q45/',
+        category: 'ソフトウェア設計',
+        question: 'オブジェクト指向におけるクラス間の関係のうち，適切なものはどれか。',
+        choices: [
+          'クラス間の関連は，二つのクラス間でだけ定義できる。',
+          'サブクラスではスーパークラスの操作を再定義することができる。',
+          'サブクラスのインスタンスが，スーパークラスで定義されている操作を実行するときは，スーパークラスのインスタンスに操作を依頼する。',
+          '二つのクラスに集約の関係があるときには，集約オブジェクトは部品オブジェクトと，属性及び操作を共有する。'
+        ],
+        answerIndex: 1,
+        explanation: 'サブクラスでは、スーパークラスから継承した操作を自クラス向けに再定義（オーバーライド）することができます。'
+      },
+      {
+        id: 'AP-07',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 令和6年春期 午前 問46（IPA）',
+        sourceUrl: 'https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r06h-q46/',
+        category: 'ソフトウェア設計',
+        question: 'モジュール結合度に関する記述のうち，適切なものはどれか。',
+        choices: [
+          'あるモジュールがCALL命令を使用せずにJUMP命令でほかのモジュールを呼び出すとき，このモジュール間の関係は，外部結合である。',
+          '実行する機能や論理を決定するために引数を受け渡すとき，このモジュール間の関係は，内容結合である。',
+          '大域的な単一のデータ項目を参照するモジュール間の関係は，制御結合である。',
+          '大域的なデータを参照するモジュール間の関係は，共通結合である。'
+        ],
+        answerIndex: 3,
+        explanation: '大域的なデータ領域（共通域）を複数モジュールで参照する関係は共通結合です。アは内容結合、イは制御結合、ウは外部結合の説明です。'
+      },
+      {
+        id: 'AP-08',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成29年度秋期 午前 問46（IPA）',
+        sourceUrl: 'http://www.bohyoh.com/ITEE/SDD/2017B/SDD2017BA46.html',
+        category: 'ソフトウェア設計',
+        question: 'モジュール設計に関する記述のうち，モジュール強度（結束性）が最も強いものはどれか。',
+        choices: [
+          'ある木構造データを扱う機能をデータとともに一つにまとめ，木構造データをモジュールの外から見えないようにした。',
+          '複数の機能のそれぞれに必要な初期化設定の操作が，ある時点で一括して実行できるので，一つのモジュールにまとめた。',
+          '二つの機能A，Bのコードは重複する部分が多いので，A，Bを一つのモジュールとし，A，Bの機能を使い分けるために引数を設けた。',
+          '二つの機能A，Bは必ずA，Bの順番に実行され，しかもAで計算した結果をBで使うことがあるので，一つのモジュールにまとめた。'
+        ],
+        answerIndex: 0,
+        explanation: 'アは情報的強度、イは時間的強度、ウは論理的強度、エは連絡的強度です。この中で最も強度が強いのは情報的強度（ア）です。'
+      },
+      {
+        id: 'AP-09',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成28年度秋期 午前 問46（IPA）',
+        sourceUrl: 'https://oyojyoho.sakutore.decryption.co.jp/2016-autumn-am2/q46/',
+        category: '要件定義・モデリング',
+        question: 'UMLのユースケース図の説明はどれか。',
+        choices: [
+          '外部からのトリガに応じて，オブジェクトの状態がどのように遷移するかを表現する。',
+          'クラスと関連から構成され，システムの静的な構造を表現する。',
+          'システムとアクタの相互作用を表現する。',
+          'データの流れに注目してシステムの機能を表現する。'
+        ],
+        answerIndex: 2,
+        explanation: 'ユースケース図は、システムの利用者や外部システム（アクタ）とシステムが提供する機能との相互作用を表現するUMLダイアグラムです。'
+      },
+      {
+        id: 'AP-10', tags: ['calc'],
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成25年度春期 午前 問47（IPA）',
+        sourceUrl: 'http://www.bohyoh.com/ITEE/SDD/2013A/SDD2013AA47.html',
+        category: '品質管理・レビュー',
+        question: 'エラー埋込み法による残存エラーの予測において，テストが十分に進んでいると仮定する。このとき，当初の埋込みエラー数が48個，テスト期間中に発見されたエラーのうち，埋込みエラー数が36個，真のエラーが42個とすると，埋込みエラーを除く残存エラー数は幾つと推定されるか。',
+        choices: ['6', '14', '54', '56'],
+        answerIndex: 1,
+        explanation: '発見された埋込みエラー36個と真のエラー42個の比は 6：7 です。未発見の埋込みエラーは 48 - 36 = 12個なので、6：7 = 12：x より残存エラー数 x = 14個となります。'
+      },
+      {
+        id: 'AP-11',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成22年度秋期 午前 問45（IPA）',
+        sourceUrl: 'https://oyojyoho.sakutore.decryption.co.jp/2010-autumn-am2/q45/',
+        category: 'テスト技法',
+        question: 'テスト工程におけるスタブの利用方法に関する記述として，適切なものはどれか。',
+        choices: [
+          '指定した命令が実行されるたびに，レジスタや主記憶の一部の内容を出力することによって，正しく処理が行われていることを確認する。',
+          'トップダウンでプログラムのテストを行うとき，作成したモジュールをテストするために，仮の下位モジュールを用意して動作を確認する。',
+          'プログラムの実行中，必要に応じて変数やレジスタなどの内容を表示し，必要であればその内容を修正して，テストを継続する。',
+          'プログラムを構成するモジュールの単体テストを行うとき，そのモジュールを呼び出す仮の上位モジュールを用意して，動作を確認する。'
+        ],
+        answerIndex: 1,
+        explanation: 'スタブは、トップダウンテストにおいてテスト対象モジュールから呼び出される未完成の下位モジュールの代替となる仮モジュールです。エはドライバの説明です。'
+      },
+      {
+        id: 'AP-12',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成22年度春期 午前 問44（IPA）',
+        sourceUrl: 'https://oyojyoho.sakutore.decryption.co.jp/2010-spring-am2/q44/',
+        category: '要件定義・モデリング',
+        question: 'UML 2.0において，オブジェクト間の相互作用を時間の経過に注目して記述するものはどれか。',
+        choices: ['アクティビティ図', 'コミュニケーション図', 'シーケンス図', 'ユースケース図'],
+        answerIndex: 2,
+        explanation: 'シーケンス図は、オブジェクト間のメッセージのやり取りを時間の経過（時系列）に沿って表現します。コミュニケーション図はオブジェクト間のつながりに注目します。'
+      },
+      {
+        id: 'AP-13', tags: ['calc'],
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成22年度春期 午前 問47（IPA）',
+        sourceUrl: 'https://oyojyoho.sakutore.decryption.co.jp/2010-spring-am2/q47/',
+        category: '品質管理・レビュー',
+        question: '表は，現行プロジェクトのソフトウェアの誤りの発生，除去の実績及び次期プロジェクトにおける誤り除去の目標を記述したものである。誤りは，設計とコーディングの作業で埋め込まれ，デザインレビュー，コードレビュー及びテストですべて除去されるものとする。次期プロジェクトにおいても，ソフトウェアの規模と誤りの発生状況は変わらないと仮定したときに，テストで除去すべきソフトウェア誤りの比率は全体の何%となるか。',
+        tableHtml: `
+          <div class="mt-3 space-y-2 overflow-x-auto">
+            <table class="w-full text-xs border-collapse border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">誤りが埋め込まれる工程</th>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">現行プロジェクトの実績</th>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">次期プロジェクトでの予測</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr>
+                  <td class="border border-slate-200 px-2.5 py-1.5 font-medium">設計</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">誤り件数全体の50%</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">誤り件数全体の50%</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-200 px-2.5 py-1.5 font-medium">コーディング</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">誤り件数全体の50%</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">誤り件数全体の50%</td>
+                </tr>
+              </tbody>
+            </table>
+            <table class="w-full text-xs border-collapse border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">レビュー工程</th>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">現行プロジェクトの実績</th>
+                  <th class="border border-slate-200 px-2.5 py-1.5 text-left">次期プロジェクトの目標</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr>
+                  <td class="border border-slate-200 px-2.5 py-1.5 font-medium">デザインレビュー</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">設計時に埋め込まれた誤り全体の50%を除去</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">現行プロジェクトのデザインレビューの実績の1.5倍</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-200 px-2.5 py-1.5 font-medium">コードレビュー</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">コーディング時に埋め込まれた誤り全体の40%を除去</td>
+                  <td class="border border-slate-200 px-2.5 py-1.5">現行プロジェクトのコードレビューの実績の1.5倍</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        choices: ['17.5', '25', '30', '32.5'],
+        answerIndex: 3,
+        explanation: '次期目標の除去率はデザインレビューが 50% × 1.5 = 75%、コードレビューが 40% × 1.5 = 60% です。テストに残る割合は、設計が 50% × 25% = 12.5%、コーディングが 50% × 40% = 20% となり、合計 32.5% です。'
+      },
+      {
+        id: 'AP-14',
+        exam: 'AP',
+        examName: '応用情報技術者試験',
+        sourceLabel: '応用情報技術者試験 平成21年度秋期 午前 問43（IPA）',
+        sourceUrl: 'https://oyojyoho.sakutore.decryption.co.jp/2009-autumn-am2/q43/',
+        category: '要件定義・モデリング',
+        question: 'UMLのクラス図が表す内容はどれか。',
+        choices: [
+          'クラス間の動的な関係',
+          'クラス同士が，必ず1対1の対応になるような相互関係',
+          'クラスを構成するクラス名，インスタンス，メッセージの3要素',
+          '汎化，集約，関連などのクラス間の関係'
+        ],
+        answerIndex: 3,
+        explanation: 'クラス図は、クラスの属性・操作と、汎化（継承）・集約・関連などのクラス間の静的な関係を表す図です。クラスは「クラス名・属性・操作」の3要素で構成されます。'
+      },
+      {"id": "AP-15", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和6年度秋期 午前 問48（IPA）", "sourceUrl": "https://oyojyoho.sakutore.decryption.co.jp/2024-autumn-am2/q48/", "category": "品質管理・レビュー", "question": "ソフトウェアの使用性を評価する指標の目標設定の例として，適切なものはどれか。", "choices": ["ソフトウェアに障害が発生してから1時間以内に，利用者が使用できること", "ソフトウェアの使用方法を，利用者が1時間以内に習得できること", "利用者から要望のある機能の改善を，1週間以内に完了できること", "利用者の使用したい機能が，100%提供できていること"], "answerIndex": 1, "explanation": "使用性（ユーザビリティ）は、利用者が簡単に理解・習得し、操作できるかを評価する品質特性です。習得時間（1時間以内に習得できること）は使用性の指標として適切です。"},
+      {"id": "AP-16", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和5年度秋期 午前 問50（IPA）", "sourceUrl": "https://oyojyoho.sakutore.decryption.co.jp/2023-autumn-am2/q50/", "category": "開発プロセス・手法", "question": "組込みシステムのソフトウェア開発に使われるIDEの説明として，適切なものはどれか。", "choices": ["エディター，コンパイラ，リンカ，デバッガなどが一体となったツール", "専用のハードウェアインタフェースでCPUの情報を取得する装置", "ターゲットCPUを搭載した評価ボードなどの実行環境", "タスクスケジューリングの仕組みなどを提供するソフトウェア"], "answerIndex": 0, "explanation": "IDE（Integrated Development Environment：統合開発環境）は、エディター、コンパイラ、リンカ、デバッガなど開発に必要なツールが一体化された開発環境です。"}
+,
+      {"id": "AP-17", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和6年春期 午前 問47（IPA）", "sourceUrl": "https://www.sikaku-no-iroha.co.jp/tsunagaru/problem-set-a1/exam/a1-r06h-q47/", "category": "品質管理・レビュー", "tags": ["figure"], "question": "ソフトウェア信頼度成長モデルの一つであって，テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。（横軸：テスト項目消化数，縦軸：累積誤り検出数）", "choices": ["<div class=\"flex items-center gap-3\"><svg viewBox=\"0 0 130 75\" class=\"w-32 h-20 shrink-0 bg-white border border-slate-200 rounded\"><line x1=\"15\" y1=\"62\" x2=\"120\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"15\" y1=\"10\" x2=\"15\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><path d=\"M 15 62 Q 85 58 115 14\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.2\"/></svg><span class=\"text-xs text-slate-600\">テストが進むほど増加が急になる曲線</span></div>", "<div class=\"flex items-center gap-3\"><svg viewBox=\"0 0 130 75\" class=\"w-32 h-20 shrink-0 bg-white border border-slate-200 rounded\"><line x1=\"15\" y1=\"62\" x2=\"120\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"15\" y1=\"10\" x2=\"15\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"15\" y1=\"62\" x2=\"115\" y2=\"14\" stroke=\"#4f46e5\" stroke-width=\"2.2\"/></svg><span class=\"text-xs text-slate-600\">テスト項目消化数に比例する直線</span></div>", "<div class=\"flex items-center gap-3\"><svg viewBox=\"0 0 130 75\" class=\"w-32 h-20 shrink-0 bg-white border border-slate-200 rounded\"><line x1=\"15\" y1=\"62\" x2=\"120\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"15\" y1=\"10\" x2=\"15\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><path d=\"M 15 62 C 45 60, 55 18, 115 16\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.2\"/></svg><span class=\"text-xs text-slate-600\">緩やかに増え，中盤で急増し，上限へ収束するS字曲線</span></div>", "<div class=\"flex items-center gap-3\"><svg viewBox=\"0 0 130 75\" class=\"w-32 h-20 shrink-0 bg-white border border-slate-200 rounded\"><line x1=\"15\" y1=\"62\" x2=\"120\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><line x1=\"15\" y1=\"10\" x2=\"15\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.2\"/><path d=\"M 15 62 Q 35 18 115 16\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.2\"/></svg><span class=\"text-xs text-slate-600\">初期に急増し，その後徐々に収束する曲線</span></div>"], "answerIndex": 2, "explanation": "ゴンペルツ曲線は、テスト初期は増加が緩やかで、中盤で累積誤り検出数が急増し、終盤になると一定値（上限）へ収束して水平に近づくS字型の曲線（ウ）です。"}
+,
+      {"id": "AP-18", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和7年度 春期 午前 問47（IPA）", "sourceUrl": "https://oyojyoho.sakutore.decryption.co.jp/2025-spring-am2/q47/", "category": "品質管理・レビュー", "question": "ソフトウェアの保守性を定量評価するときに使用する指標として，適切なものはどれか。", "choices": ["（運用期間中に発生した不具合件数）÷（プログラムの規模）", "（適正規模の基準を満たすプログラムの数）÷（プログラムの総数）", "（テスト実施済みの分岐の数）÷（プログラムの総分岐数）", "（プログラムの推定総エラー数）−（摘出エラー数）"], "answerIndex": 1, "explanation": "プログラムが適正規模に分割されていれば理解や修正が容易になるため、「（適正規模の基準を満たすプログラムの数）÷（プログラムの総数）」が保守性の定量評価指標として適切です。"},
+      {"id": "AP-19", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和7年春期 午前 問46（IPA）", "sourceUrl": "https://ap-shiken-navi.jp/apr07s/q046", "category": "開発プロセス・手法", "question": "システムをバージョンアップするとき，システムの稼働環境を二つ用意しておき，一方の環境で現バージョンのシステムを稼働させた状態のままで他方の環境のシステムをバージョンアップし，ロードバランサーなどを使って稼働環境を切り替える。これによって，切替えに伴うシステムのダウンタイムを短くするとともに，バージョンアップしたシステムで不具合が発生したときには，元のバージョンに切り戻す時間を短くすることができる。この手法を何というか。", "choices": ["ブルーグリーンデプロイメント", "ホットスタンバイ", "ホットスワップ", "ローリングアップデート"], "answerIndex": 0, "explanation": "2つの同一構成の環境（BlueとGreen）を用意し、片方を更新した後にロードバランサでトラフィックを切り替えるデプロイ手法をブルーグリーンデプロイメントといいます。"},
+      {"id": "AP-20", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和5年度 秋期 午前 問48（IPA）", "sourceUrl": "https://www.kakomon-ai.jp/q/ap/2023-autumn/am/q48", "category": "開発プロセス・手法", "question": "問題は発生していないが，プログラムの仕様書と現状のソースコードとの不整合を解消するために，リバースエンジニアリングの手法を使って仕様書を作成し直す。これはソフトウェア保守のどの分類に該当するか。", "choices": ["完全化保守", "是正保守", "適応保守", "予防保守"], "answerIndex": 0, "explanation": "障害は発生していない状態で、仕様書の再作成などによりソフトウェアの保守性・理解性を向上させる保守は「完全化保守」に分類されます。"},
+      {"id": "AP-21", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 令和4年度 秋期 午前 問46（IPA）", "sourceUrl": "https://skillstack.jp/kakomon/ap/r4-aki-am/46", "category": "品質管理・レビュー", "question": "仕様書やソースコードといった成果物について，作成者を含めた複数人で，記述されたシステムやソフトウェアの振る舞いを机上でシミュレートして，問題点を発見する手法はどれか。", "choices": ["ウォークスルー", "サンドイッチテスト", "トップダウンテスト", "並行シミュレーション"], "answerIndex": 0, "explanation": "ウォークスルーは、作成者を含めた複数人で仕様書やコードの処理の流れを机上でたどり、矛盾や漏れなどの問題点を発見するレビュー手法です。"},
+      {"id": "AP-22", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 平成27年度 秋期 午前 問49（IPA）", "sourceUrl": "https://oyojyoho.sakutore.decryption.co.jp/2015-autumn-am2/q49/", "category": "開発プロセス・手法", "question": "エクストリームプログラミング（XP）におけるリファクタリングの説明はどれか。", "choices": ["外部から見た動作を変えずにプログラムをより良く作り直すこと", "コーチがチームメンバの意識を高めること", "プログラミングとテストを繰り返し行うこと", "プログラムを作成するよりも先にテストケースを考えること"], "answerIndex": 0, "explanation": "リファクタリングは、外部から見た振る舞い（機能）を変えずに、内部構造を改善して保守性や可読性を高める活動です。"},
+      {"id": "AP-23", "exam": "AP", "examName": "応用情報技術者試験", "sourceLabel": "応用情報技術者試験 平成27年度 秋期 午前 問50（IPA）", "sourceUrl": "https://oyojyoho.sakutore.decryption.co.jp/2015-autumn-am2/q50/", "category": "開発プロセス・手法", "question": "共通フレームをプロジェクトに適用する場合の考え方のうち，適切なものはどれか。", "choices": ["JIS規格に基づいているので，個々のプロジェクトの都合でアクティビティやタスクを変えずに，そのまま適用する。", "共通フレームで規定しているプロセスの実施順序に合わせて，作業手順を決めて適用する。", "共通フレームで推奨している開発モデル，技法やツールを取捨選択して適用する。", "プロジェクトの特性や開発モデルに合わせて，アクティビティやタスクを取捨選択して適用する。"], "answerIndex": 3, "explanation": "共通フレーム（SLCP-JCF）は、プロジェクトの特性や採用する開発モデルに合わせてアクティビティやタスクを取捨選択・修整（テーラリング）して適用します。"}
+    ];
+
+    const STORAGE_KEY = 'se_past_exam_app_v1';
+
+    const state = {
+      activeTab: 'quiz',
+      filters: {
+        exam: 'ALL',
+        category: 'ALL',
+        status: 'ALL',
+        type: 'ALL',
+        shuffle: false
+      },
+      order: QUESTIONS.map(q => q.id),
+      currentIndex: 0,
+      answers: {},
+      bookmarks: {},
+      catalogQuery: '',
+      catalogExam: 'ALL'
+    };
+
+    function initCounts() {
+      const total = QUESTIONS.length;
+      const feCount = QUESTIONS.filter(q => q.exam === 'FE').length;
+      const apCount = QUESTIONS.filter(q => q.exam === 'AP').length;
+
+      document.getElementById('header-subtitle').textContent = `基本情報（FE ${feCount}問）・応用情報（AP ${apCount}問）計${total}問／全問出典明記`;
+      document.getElementById('catalog-heading').textContent = `収録問題・出典一覧（全${total}問）`;
+
+      const examSelect = document.getElementById('filter-exam');
+      examSelect.options[0].textContent = `すべて (${total}問)`;
+      examSelect.options[1].textContent = `基本情報 (FE / ${feCount}問)`;
+      examSelect.options[2].textContent = `応用情報 (AP / ${apCount}問)`;
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.answers && typeof parsed.answers === 'object') state.answers = parsed.answers;
+          if (parsed.bookmarks && typeof parsed.bookmarks === 'object') state.bookmarks = parsed.bookmarks;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2200);
+    }
+
+    function getFilteredQuestions() {
+      const mapById = new Map(QUESTIONS.map(q => [q.id, q]));
+      return state.order
+        .map(id => mapById.get(id))
+        .filter(q => {
+          if (!q) return false;
+          if (state.filters.exam !== 'ALL' && q.exam !== state.filters.exam) return false;
+          if (state.filters.category !== 'ALL' && q.category !== state.filters.category) return false;
+          if (state.filters.type !== 'ALL' && !(q.tags && q.tags.includes(state.filters.type))) return false;
+          const ans = state.answers[q.id];
+          if (state.filters.status === 'UNANSWERED' && ans !== undefined) return false;
+          if (state.filters.status === 'WRONG' && (ans === undefined || ans === q.answerIndex)) return false;
+          if (state.filters.status === 'BOOKMARKED' && !state.bookmarks[q.id]) return false;
+          return true;
+        });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab justify-center px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 bg-white text-indigo-600 shadow-xs'
+          : 'nav-tab justify-center px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+      });
+      document.getElementById('view-quiz').classList.toggle('hidden', tab !== 'quiz');
+      document.getElementById('view-catalog').classList.toggle('hidden', tab !== 'catalog');
+      document.getElementById('view-stats').classList.toggle('hidden', tab !== 'stats');
+
+      if (tab === 'quiz') renderQuiz();
+      if (tab === 'catalog') renderCatalog();
+      if (tab === 'stats') renderStats();
+    }
+
+    function examBadgeHtml(exam) {
+      if (exam === 'FE') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">基本情報 (FE)</span>';
+      }
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">応用情報 (AP)</span>';
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-3">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+              <i data-lucide="filter-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">条件に一致する問題がありません</h3>
+            <p class="text-xs sm:text-sm text-slate-500">フィルタ条件を変更するか、すべて表示に戻してください。</p>
+            <button id="btn-reset-filters" type="button" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl transition-colors">
+              フィルタをリセット
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      if (state.currentIndex >= filtered.length) state.currentIndex = 0;
+      if (state.currentIndex < 0) state.currentIndex = filtered.length - 1;
+
+      const q = filtered[state.currentIndex];
+      const userAnswer = state.answers[q.id];
+      const isAnswered = userAnswer !== undefined;
+      const isCorrect = isAnswered && userAnswer === q.answerIndex;
+      const isBookmarked = !!state.bookmarks[q.id];
+
+      const choicesHtml = q.choices.map((text, idx) => {
+        let btnClass = 'bg-white border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+        let iconHtml = '';
+
+        if (isAnswered) {
+          if (idx === q.answerIndex) {
+            btnClass = 'bg-emerald-50 border-emerald-400 text-emerald-950 ring-1 ring-emerald-400';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            iconHtml = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>';
+          } else if (idx === userAnswer) {
+            btnClass = 'bg-rose-50 border-rose-300 text-rose-950';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            iconHtml = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>';
+          } else {
+            btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            badgeClass = 'bg-slate-100 text-slate-400 border-slate-200';
+          }
+        }
+
+        return `
+          <button type="button" data-choice="${idx}" ${isAnswered ? 'disabled' : ''} class="choice-btn w-full text-left p-3.5 sm:p-4 rounded-xl border ${btnClass} flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg border ${badgeClass} text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">${KANA[idx]}</span>
+            <span class="flex-1 text-sm sm:text-base leading-relaxed">${text}</span>
+            ${iconHtml}
+          </button>
+        `;
+      }).join('');
+
+      const explanationHtml = isAnswered ? `
+        <div class="fade-in mt-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-sm font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                <i data-lucide="${isCorrect ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5"></i>
+                ${isCorrect ? '正解！' : `不正解（正解は「${KANA[q.answerIndex]}」）`}
+              </span>
+            </div>
+            <button id="btn-retry-single" type="button" class="text-xs font-medium text-slate-600 hover:text-slate-900 underline">
+              この問題を解き直す
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${q.explanation}</p>
+          <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="bookmark-check" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+              <span class="font-semibold">出典：</span>
+              <span>${q.sourceLabel}</span>
+            </div>
+            <a href="${q.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-medium hover:underline">
+              <span>解説元ページを確認</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Question Meta Header -->
+          <div class="px-4 sm:px-6 py-3.5 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500">問題 ${state.currentIndex + 1} / ${filtered.length}</span>
+              ${examBadgeHtml(q.exam)}
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-200/70 text-slate-700">${q.category}</span>
+              ${(q.tags || []).includes('figure') ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">図表問題</span>' : ''}
+              ${(q.tags || []).includes('calc') ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">計算問題</span>' : ''}
+            </div>
+            <button id="btn-bookmark" type="button" class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-lg border transition-colors ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'}">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-400 text-amber-500' : ''}"></i>
+              <span>${isBookmarked ? '要復習' : 'ブックマーク'}</span>
+            </button>
+          </div>
+
+          <!-- Mandatory Citation Banner (Always Visible on Every Question) -->
+          <div class="px-4 sm:px-6 py-2 bg-indigo-50/60 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 text-indigo-900">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+              <span class="font-semibold">出典：</span>
+              <span>${q.sourceLabel}</span>
+            </div>
+            <a href="${q.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800 hover:underline inline-flex items-center gap-1">
+              <span>参照元</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-4 sm:p-6">
+            <p class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed">${q.question}</p>
+            ${q.figureHtml || ''}
+            ${q.tableHtml || ''}
+
+            <div class="mt-5 space-y-2.5">
+              ${choicesHtml}
+            </div>
+
+            ${explanationHtml}
+          </div>
+
+          <!-- Footer Navigation -->
+          <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+            <button id="btn-prev" type="button" class="flex-1 sm:flex-none justify-center px-4 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 text-sm font-medium flex items-center gap-1.5 transition-colors">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>前の問題</span>
+            </button>
+
+            <span class="text-xs text-slate-400 hidden sm:inline">キー操作: [1-4] 解答 / [←][→] 移動</span>
+
+            <button id="btn-next" type="button" class="flex-1 sm:flex-none justify-center px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-medium flex items-center gap-1.5 transition-colors">
+              <span>次の問題</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function renderCatalog() {
+      const listEl = document.getElementById('catalog-list');
+      const query = state.catalogQuery.trim().toLowerCase();
+      const examFilter = state.catalogExam;
+
+      const items = QUESTIONS.filter(q => {
+        if (examFilter !== 'ALL' && q.exam !== examFilter) return false;
+        if (!query) return true;
+        return (
+          q.question.toLowerCase().includes(query) ||
+          q.sourceLabel.toLowerCase().includes(query) ||
+          q.category.toLowerCase().includes(query) ||
+          q.id.toLowerCase().includes(query)
+        );
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">該当する問題が見つかりません。</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(q => {
+        const ans = state.answers[q.id];
+        let statusBadge = '<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-500">未解答</span>';
+        if (ans !== undefined) {
+          statusBadge = ans === q.answerIndex
+            ? '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-700">正解</span>'
+            : '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-100 text-rose-700">不正解</span>';
+        }
+        const bm = state.bookmarks[q.id] ? '<i data-lucide="bookmark" class="w-4 h-4 fill-amber-400 text-amber-500"></i>' : '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 hover:border-indigo-300 transition-colors shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-400">${q.id}</span>
+                ${examBadgeHtml(q.exam)}
+                <span class="px-2 py-0.5 rounded-md text-xs bg-slate-100 text-slate-700">${q.category}</span>
+                ${statusBadge}
+                ${bm}
+              </div>
+              <p class="text-sm font-medium text-slate-900 line-clamp-2">${q.question}</p>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <span class="font-semibold text-slate-700">出典：${q.sourceLabel}</span>
+                <a href="${q.sourceUrl}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline inline-flex items-center gap-0.5">
+                  <span>リンク</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+            <button type="button" data-jump-id="${q.id}" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-medium transition-colors self-start sm:self-center">
+              この問題を解く
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderStats() {
+      const container = document.getElementById('stats-content');
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+      const correctCount = QUESTIONS.filter(q => state.answers[q.id] === q.answerIndex).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const bookmarkCount = Object.values(state.bookmarks).filter(Boolean).length;
+
+      function calcGroup(filterFn) {
+        const qs = QUESTIONS.filter(filterFn);
+        const ans = qs.filter(q => state.answers[q.id] !== undefined);
+        const cor = ans.filter(q => state.answers[q.id] === q.answerIndex);
+        const pct = ans.length > 0 ? Math.round((cor.length / ans.length) * 100) : 0;
+        return { total: qs.length, answered: ans.length, correct: cor.length, pct };
+      }
+
+      const feStats = calcGroup(q => q.exam === 'FE');
+      const apStats = calcGroup(q => q.exam === 'AP');
+      const categories = ['要件定義・モデリング', 'ソフトウェア設計', 'テスト技法', '開発プロセス・手法', '品質管理・レビュー'];
+      const catRows = categories.map(cat => {
+        const s = calcGroup(q => q.category === cat);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-medium text-slate-700">${cat}</span>
+              <span class="text-slate-500">${s.correct} / ${s.answered} 問正解（全${s.total}問中・正答率 ${s.pct}%）</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full transition-all" style="width: ${s.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs text-slate-500">解答済み</p>
+            <p class="text-2xl font-bold text-slate-900 mt-1">${answeredCount}<span class="text-sm font-normal text-slate-400"> / ${total}問</span></p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs text-slate-500">全体正答率</p>
+            <p class="text-2xl font-bold text-indigo-600 mt-1">${accuracy}%</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs text-slate-500">正解数</p>
+            <p class="text-2xl font-bold text-emerald-600 mt-1">${correctCount}<span class="text-sm font-normal text-slate-400">問</span></p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs text-slate-500">要復習マーク</p>
+            <p class="text-2xl font-bold text-amber-600 mt-1">${bookmarkCount}<span class="text-sm font-normal text-slate-400">問</span></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">試験区分別</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-semibold text-emerald-700">基本情報技術者 (FE / ${feStats.total}問)</span>
+                  <span class="text-slate-600">${feStats.correct}/${feStats.answered}問正解 (${feStats.pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width: ${feStats.pct}%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-semibold text-indigo-700">応用情報技術者 (AP / ${apStats.total}問)</span>
+                  <span class="text-slate-600">${apStats.correct}/${apStats.answered}問正解 (${apStats.pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-indigo-600 rounded-full" style="width: ${apStats.pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">分野別</h3>
+            <div class="space-y-3">${catRows}</div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-slate-800">学習データの管理</p>
+            <p class="text-xs text-slate-500">解答履歴とブックマークはお使いのブラウザに保存されます。</p>
+          </div>
+          <button id="btn-open-reset" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>学習履歴をリセット</span>
+          </button>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function shuffleOrder() {
+      const arr = [...QUESTIONS.map(q => q.id)];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.order = arr;
+      state.currentIndex = 0;
+      renderQuiz();
+      showToast('出題順をシャッフルしました');
+    }
+
+    function selectChoice(choiceIdx) {
+      const filtered = getFilteredQuestions();
+      const q = filtered[state.currentIndex];
+      if (!q || state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = choiceIdx;
+      saveProgress();
+      renderQuiz();
+    }
+
+    function setupEvents() {
+      // Tab switching
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Filters
+      document.getElementById('filter-exam').addEventListener('change', e => {
+        state.filters.exam = e.target.value;
+        state.currentIndex = 0;
+        renderQuiz();
+      });
+      document.getElementById('filter-category').addEventListener('change', e => {
+        state.filters.category = e.target.value;
+        state.currentIndex = 0;
+        renderQuiz();
+      });
+      document.getElementById('filter-status').addEventListener('change', e => {
+        state.filters.status = e.target.value;
+        state.currentIndex = 0;
+        renderQuiz();
+      });
+      document.getElementById('filter-type').addEventListener('change', e => {
+        state.filters.type = e.target.value;
+        state.currentIndex = 0;
+        renderQuiz();
+      });
+      document.getElementById('btn-shuffle').addEventListener('click', shuffleOrder);
+
+      // Quiz delegation
+      document.getElementById('quiz-container').addEventListener('click', e => {
+        const choiceBtn = e.target.closest('[data-choice]');
+        if (choiceBtn) {
+          selectChoice(Number(choiceBtn.dataset.choice));
+          return;
+        }
+        if (e.target.closest('#btn-prev')) {
+          const len = getFilteredQuestions().length;
+          if (len > 0) {
+            state.currentIndex = (state.currentIndex - 1 + len) % len;
+            renderQuiz();
+          }
+          return;
+        }
+        if (e.target.closest('#btn-next')) {
+          const len = getFilteredQuestions().length;
+          if (len > 0) {
+            state.currentIndex = (state.currentIndex + 1) % len;
+            renderQuiz();
+          }
+          return;
+        }
+        if (e.target.closest('#btn-bookmark')) {
+          const q = getFilteredQuestions()[state.currentIndex];
+          if (q) {
+            state.bookmarks[q.id] = !state.bookmarks[q.id];
+            saveProgress();
+            renderQuiz();
+          }
+          return;
+        }
+        if (e.target.closest('#btn-retry-single')) {
+          const q = getFilteredQuestions()[state.currentIndex];
+          if (q) {
+            delete state.answers[q.id];
+            saveProgress();
+            renderQuiz();
+          }
+          return;
+        }
+        if (e.target.closest('#btn-reset-filters')) {
+          state.filters = { exam: 'ALL', category: 'ALL', status: 'ALL', type: 'ALL', shuffle: false };
+          document.getElementById('filter-exam').value = 'ALL';
+          document.getElementById('filter-category').value = 'ALL';
+          document.getElementById('filter-status').value = 'ALL';
+          document.getElementById('filter-type').value = 'ALL';
+          state.currentIndex = 0;
+          renderQuiz();
+        }
+      });
+
+      // Catalog events
+      document.getElementById('catalog-search').addEventListener('input', e => {
+        state.catalogQuery = e.target.value;
+        renderCatalog();
+      });
+      document.getElementById('catalog-exam-filter').addEventListener('change', e => {
+        state.catalogExam = e.target.value;
+        renderCatalog();
+      });
+      document.getElementById('catalog-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump-id]');
+        if (!btn) return;
+        const targetId = btn.dataset.jumpId;
+        state.filters.exam = 'ALL';
+        state.filters.category = 'ALL';
+        state.filters.status = 'ALL';
+        state.filters.type = 'ALL';
+        document.getElementById('filter-exam').value = 'ALL';
+        document.getElementById('filter-category').value = 'ALL';
+        document.getElementById('filter-status').value = 'ALL';
+        document.getElementById('filter-type').value = 'ALL';
+        const filtered = getFilteredQuestions();
+        const idx = filtered.findIndex(q => q.id === targetId);
+        state.currentIndex = idx >= 0 ? idx : 0;
+        switchTab('quiz');
+      });
+
+      // Stats reset modal
+      document.getElementById('stats-content').addEventListener('click', e => {
+        if (e.target.closest('#btn-open-reset')) {
+          document.getElementById('reset-modal').classList.remove('hidden');
+        }
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state.answers = {};
+        state.bookmarks = {};
+        saveProgress();
+        document.getElementById('reset-modal').classList.add('hidden');
+        renderStats();
+        showToast('学習履歴をリセットしました');
+      });
+
+      // Touch swipe navigation on mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const quizEl = document.getElementById('quiz-container');
+      quizEl.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      quizEl.addEventListener('touchend', e => {
+        if (state.activeTab !== 'quiz' || e.changedTouches.length !== 1) return;
+        if (e.target.closest('table, .overflow-x-auto')) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+          const len = getFilteredQuestions().length;
+          if (len > 1) {
+            state.currentIndex = dx < 0
+              ? (state.currentIndex + 1) % len
+              : (state.currentIndex - 1 + len) % len;
+            renderQuiz();
+          }
+        }
+      }, { passive: true });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        if (state.activeTab !== 'quiz') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          selectChoice(Number(e.key) - 1);
+        } else if (e.key === 'ArrowRight') {
+          const len = getFilteredQuestions().length;
+          if (len > 0) {
+            state.currentIndex = (state.currentIndex + 1) % len;
+            renderQuiz();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          const len = getFilteredQuestions().length;
+          if (len > 0) {
+            state.currentIndex = (state.currentIndex - 1 + len) % len;
+            renderQuiz();
+          }
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCounts();
+      loadProgress();
+      setupEvents();
+      switchTab('quiz');
+    });
+  </script>
+</body>
+</html>
