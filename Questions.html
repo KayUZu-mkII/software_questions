@@ -1578,25 +1578,72 @@
       examSelect.options[2].textContent = `応用情報 (AP / ${apCount}問)`;
     }
 
+    function syncFilterControls() {
+      document.getElementById('filter-exam').value = state.filters.exam;
+      document.getElementById('filter-category').value = state.filters.category;
+      document.getElementById('filter-status').value = state.filters.status;
+      document.getElementById('filter-type').value = state.filters.type;
+    }
+
     function loadProgress() {
+      let resumed = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
+        if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          if (parsed.answers && typeof parsed.answers === 'object') state.answers = parsed.answers;
-          if (parsed.bookmarks && typeof parsed.bookmarks === 'object') state.bookmarks = parsed.bookmarks;
+          if (parsed.answers && typeof parsed.answers === 'object') {
+            state.answers = parsed.answers;
+            if (Object.keys(state.answers).length > 0) resumed = true;
+          }
+          if (parsed.bookmarks && typeof parsed.bookmarks === 'object') {
+            state.bookmarks = parsed.bookmarks;
+          }
+          if (Array.isArray(parsed.order) && parsed.order.length > 0) {
+            const validIds = new Set(QUESTIONS.map(q => q.id));
+            const savedOrder = parsed.order.filter(id => validIds.has(id));
+            const missingIds = QUESTIONS.map(q => q.id).filter(id => !savedOrder.includes(id));
+            state.order = [...savedOrder, ...missingIds];
+          }
+          if (parsed.filters && typeof parsed.filters === 'object') {
+            if (['ALL', 'FE', 'AP'].includes(parsed.filters.exam)) state.filters.exam = parsed.filters.exam;
+            if (typeof parsed.filters.category === 'string') state.filters.category = parsed.filters.category;
+            if (['ALL', 'UNANSWERED', 'WRONG', 'BOOKMARKED'].includes(parsed.filters.status)) state.filters.status = parsed.filters.status;
+            if (['ALL', 'figure', 'calc'].includes(parsed.filters.type)) state.filters.type = parsed.filters.type;
+          }
+          if (['quiz', 'catalog', 'stats'].includes(parsed.activeTab)) {
+            state.activeTab = parsed.activeTab;
+          }
+          if (typeof parsed.currentQuestionId === 'string') {
+            const filtered = getFilteredQuestions();
+            const foundIdx = filtered.findIndex(q => q.id === parsed.currentQuestionId);
+            if (foundIdx >= 0) {
+              state.currentIndex = foundIdx;
+              if (foundIdx > 0) resumed = true;
+            }
+          } else if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0) {
+            state.currentIndex = parsed.currentIndex;
+            if (parsed.currentIndex > 0) resumed = true;
+          }
         }
       } catch (e) {
         // Ignore storage restrictions
       }
+      return resumed;
     }
 
     function saveProgress() {
       try {
+        const filtered = getFilteredQuestions();
+        const currentQ = filtered[state.currentIndex];
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           answers: state.answers,
-          bookmarks: state.bookmarks
+          bookmarks: state.bookmarks,
+          order: state.order,
+          filters: state.filters,
+          activeTab: state.activeTab,
+          currentIndex: state.currentIndex,
+          currentQuestionId: currentQ ? currentQ.id : null
         }));
       } catch (e) {
         // Ignore storage restrictions
@@ -1645,6 +1692,7 @@
       if (tab === 'quiz') renderQuiz();
       if (tab === 'catalog') renderCatalog();
       if (tab === 'stats') renderStats();
+      saveProgress();
     }
 
     function examBadgeHtml(exam) {
@@ -1973,6 +2021,7 @@
       }
       state.order = arr;
       state.currentIndex = 0;
+      saveProgress();
       renderQuiz();
       showToast('出題順をシャッフルしました');
     }
@@ -1996,21 +2045,25 @@
       document.getElementById('filter-exam').addEventListener('change', e => {
         state.filters.exam = e.target.value;
         state.currentIndex = 0;
+        saveProgress();
         renderQuiz();
       });
       document.getElementById('filter-category').addEventListener('change', e => {
         state.filters.category = e.target.value;
         state.currentIndex = 0;
+        saveProgress();
         renderQuiz();
       });
       document.getElementById('filter-status').addEventListener('change', e => {
         state.filters.status = e.target.value;
         state.currentIndex = 0;
+        saveProgress();
         renderQuiz();
       });
       document.getElementById('filter-type').addEventListener('change', e => {
         state.filters.type = e.target.value;
         state.currentIndex = 0;
+        saveProgress();
         renderQuiz();
       });
       document.getElementById('btn-shuffle').addEventListener('click', shuffleOrder);
@@ -2026,6 +2079,7 @@
           const len = getFilteredQuestions().length;
           if (len > 0) {
             state.currentIndex = (state.currentIndex - 1 + len) % len;
+            saveProgress();
             renderQuiz();
           }
           return;
@@ -2034,6 +2088,7 @@
           const len = getFilteredQuestions().length;
           if (len > 0) {
             state.currentIndex = (state.currentIndex + 1) % len;
+            saveProgress();
             renderQuiz();
           }
           return;
@@ -2063,6 +2118,7 @@
           document.getElementById('filter-status').value = 'ALL';
           document.getElementById('filter-type').value = 'ALL';
           state.currentIndex = 0;
+          saveProgress();
           renderQuiz();
         }
       });
@@ -2106,6 +2162,10 @@
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
         state.answers = {};
         state.bookmarks = {};
+        state.order = QUESTIONS.map(q => q.id);
+        state.filters = { exam: 'ALL', category: 'ALL', status: 'ALL', type: 'ALL', shuffle: false };
+        state.currentIndex = 0;
+        syncFilterControls();
         saveProgress();
         document.getElementById('reset-modal').classList.add('hidden');
         renderStats();
@@ -2132,6 +2192,7 @@
             state.currentIndex = dx < 0
               ? (state.currentIndex + 1) % len
               : (state.currentIndex - 1 + len) % len;
+            saveProgress();
             renderQuiz();
           }
         }
@@ -2147,12 +2208,14 @@
           const len = getFilteredQuestions().length;
           if (len > 0) {
             state.currentIndex = (state.currentIndex + 1) % len;
+            saveProgress();
             renderQuiz();
           }
         } else if (e.key === 'ArrowLeft') {
           const len = getFilteredQuestions().length;
           if (len > 0) {
             state.currentIndex = (state.currentIndex - 1 + len) % len;
+            saveProgress();
             renderQuiz();
           }
         }
@@ -2161,9 +2224,14 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initCounts();
-      loadProgress();
+      const resumed = loadProgress();
+      syncFilterControls();
       setupEvents();
-      switchTab('quiz');
+      switchTab(state.activeTab);
+      if (resumed) {
+        const answeredCount = Object.keys(state.answers).length;
+        showToast(`前回の続きから再開しました（解答済み ${answeredCount}問）`);
+      }
     });
   </script>
 </body>
